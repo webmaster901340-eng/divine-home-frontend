@@ -1,12 +1,14 @@
 import { productPath } from '../utils/slug';
-import React, { useState } from 'react';
-import { priceLabel, mrpLabel, hasPrice } from '../utils/price';
+import React, { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { CartContext } from '../context/CartContext';
 import { API_BASE_URL } from '../utils/api';
 import { img, srcSet, onImgError } from '../utils/img';
 
 const QuickViewModal = ({ product, onClose }) => {
   const navigate = useNavigate();
+  const { cart, addToCart } = useContext(CartContext);
+  const inBasket = cart.some((i) => i._id === product?._id);
   const [showRFQForm, setShowRFQForm] = useState(false);
   const [formData, setFormData] = useState({
     fullName: '',
@@ -241,20 +243,33 @@ const QuickViewModal = ({ product, onClose }) => {
                   )}
                 </div>
 
-                {/* Wholesale Pricing Tier */}
+                {/* B2B: trade prices are shared privately, never shown */}
                 <div className="border-y border-stone-200 py-4 mb-6">
-                  <span className="text-[9px] text-stone-400 uppercase tracking-wider font-semibold block mb-1">WHOLESALE PRICING TIER</span>
-                  <div className="flex items-baseline gap-2.5">
-                    <span className="font-sans text-xl text-stone-900">{priceLabel(product.wholesalePrice || product.price)}</span>
-                    <span className="text-sm text-stone-400 line-through">{mrpLabel(product.mrp)}</span>
-                    <span className="text-xs text-stone-600 ml-auto">{hasPrice(product.wholesalePrice || product.price) ? "Dealer trade price" : "WhatsApp us for dealer rates"}</span>
-                  </div>
+                  <p className="font-sans text-lg text-stone-900">Trade price on request</p>
+                  <p className="text-xs text-stone-600 mt-1">Add it to your quote basket with any other pieces, and we reply with dealer prices and stock.</p>
                 </div>
               </div>
 
               {/* Action Buttons */}
               <div className="space-y-3 pt-4 border-t border-stone-100">
-                <a 
+                {inBasket ? (
+                  <button
+                    type="button"
+                    onClick={() => { onClose(); navigate('/cart'); }}
+                    className="w-full bg-[#7a5c25] text-white py-3.5 font-semibold text-xs tracking-[0.14em] uppercase cursor-pointer"
+                  >
+                    ✓ In your quote basket · View basket
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => addToCart(product, 1)}
+                    className="w-full bg-[#7a5c25] hover:bg-[#5f461b] text-white py-3.5 font-semibold text-xs tracking-[0.14em] uppercase transition-colors cursor-pointer"
+                  >
+                    + Add to quote basket
+                  </button>
+                )}
+                <a
                   href={`https://wa.me/918459495594?text=Hello,%20I%20want%20to%20inquire%20about%20wholesale%20for%20${product.title}%20(SKU:%20${product.sku})`}
                   target="_blank" 
                   rel="noreferrer"

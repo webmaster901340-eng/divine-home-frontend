@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 
 // Opens the gate painted by index.html (#dhi-gate) once React has rendered the page.
-// First visit in a session: the brand shows for ~1.1s, then the doors slide apart.
-// Later full page loads in the same session: the doors open straight away.
+// First visit in a session: the brand shows for 5s, then the doors swing open.
+// Later full page loads in the same session: 2.5s.
 const Preloader = () => {
   useEffect(() => {
     const gate = document.getElementById('dhi-gate');
@@ -16,7 +16,8 @@ const Preloader = () => {
       /* storage blocked: treat as first visit */
     }
 
-    const wait = Math.max(0, (firstVisit ? 1900 : 600) - performance.now());
+    // Owner asked for the gate to stay at least 5 seconds on a new visit; reloads in the same session get 2.5s.
+    const wait = Math.max(0, (firstVisit ? 5000 : 2500) - performance.now());
     const timers = [];
     timers.push(setTimeout(() => {
       gate.classList.add('open');

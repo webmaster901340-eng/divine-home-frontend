@@ -103,9 +103,9 @@ const HeroCarousel = ({ banners = [] }) => {
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${count}`}
               aria-hidden={!active}
-              className={`md:grid md:grid-cols-12 transition-opacity duration-700 ease-out ${active ? 'opacity-100 relative md:absolute md:inset-0 z-10' : 'opacity-0 absolute inset-0 z-0 pointer-events-none'}`}
+              className={`md:grid md:grid-cols-12 transition-opacity duration-[1100ms] ease-[cubic-bezier(.16,1,.3,1)] ${active ? 'opacity-100 relative md:absolute md:inset-0 z-10' : 'opacity-0 absolute inset-0 z-0 pointer-events-none'}`}
             >
-              <div className="relative aspect-[16/10] md:aspect-auto md:order-2 md:col-span-7 md:h-full overflow-hidden bg-[#E9E2D6]">
+              <div className={`relative aspect-[16/10] md:aspect-auto md:order-2 md:col-span-7 md:h-full overflow-hidden bg-[#E9E2D6] hero-media ${active ? 'is-active' : ''}`}>
                 <img
                   src={img(s.image, 960)}
                   srcSet={srcSet(s.image, [480, 960, 1600])}
@@ -121,7 +121,7 @@ const HeroCarousel = ({ banners = [] }) => {
 
               <div className="md:order-1 md:col-span-5 flex items-center">
                 <div className="w-full px-4 sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-12 py-8 md:py-0">
-                  <div className={`max-w-lg transition-all duration-700 delay-150 ${active ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`}>
+                  <div className={`max-w-lg hero-copy ${active ? 'is-active' : ''}`}>
                     <h2 className="font-serif text-[30px] leading-[1.12] sm:text-4xl lg:text-[50px] lg:leading-[1.08] text-stone-900">
                       {s.title}
                     </h2>
@@ -162,7 +162,15 @@ const HeroCarousel = ({ banners = [] }) => {
                   aria-current={i === index}
                   className="py-3 px-1 cursor-pointer"
                 >
-                  <span className={`block h-[3px] transition-all duration-300 ${i === index ? 'w-10 bg-stone-900' : 'w-5 bg-stone-900/25 hover:bg-stone-900/50'}`} />
+                  <span className={`relative block h-[2px] overflow-hidden transition-[width] duration-500 bg-stone-900/20 ${i === index ? 'w-14' : 'w-6 hover:bg-stone-900/45'}`}>
+                    {i === index && (
+                      <span
+                        key={`${index}-${paused}`}
+                        className="absolute inset-0 bg-stone-900 origin-left hero-progress"
+                        style={{ animationDuration: `${INTERVAL}ms`, animationPlayState: paused ? 'paused' : 'running' }}
+                      />
+                    )}
+                  </span>
                 </button>
               ))}
             </div>

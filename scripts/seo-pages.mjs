@@ -32,6 +32,8 @@ const products = (await loadProducts()).filter((p) => {
   seen.add(path);
   return true;
 });
+// Offline snapshot for the browser: src/utils/products.js falls back to /catalogue.json when the API is down.
+writeFileSync(join(dist, 'catalogue.json'), JSON.stringify(products.map((p) => ({ ...p, _id: p._id || p.sku }))));
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 // A schema can be passed as [id, obj]: the id matches the one the React page uses with setJsonLd(), so the

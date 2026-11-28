@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import ScrollToTop from './components/ScrollToTop';
 import Footer from './components/Footer';
 import FloatingChat from './components/FloatingChat';
+import QuoteBar from './components/QuoteBar';
 import Seo from './components/Seo';
 import Preloader from './components/Preloader';
 import Home from './pages/Home';
@@ -76,6 +77,7 @@ function App() {
           </div>
           <Footer />
           <FloatingChat />
+          <QuoteBar />
         </div>
       </Router>
     </CartProvider>

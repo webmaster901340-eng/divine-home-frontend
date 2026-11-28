@@ -1,15 +1,14 @@
 import { productPath } from '../utils/slug';
 import React, { useContext, useState } from 'react';
-import { priceLabel, mrpLabel, hasPrice } from '../utils/price';
 import { Link } from 'react-router-dom';
 import { CartContext } from '../context/CartContext';
 import { API_BASE_URL } from '../utils/api';
 import Toast from '../components/Toast';
 import { validateEmail, validateIndianPhone, formatPhoneInput } from '../utils/validation';
-import { img, srcSet, onImgError } from '../utils/img';
+import { img, onImgError } from '../utils/img';
 
 const Cart = () => {
-  const { cart, removeFromCart, updateQuantity, clearCart, getTotalPrice } = useContext(CartContext);
+  const { cart, removeFromCart, updateQuantity, clearCart } = useContext(CartContext);
   const [isRFQOpen, setIsRFQOpen] = useState(false);
   const [toast, setToast] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -52,9 +51,8 @@ const Cart = () => {
    Material: ${item.specs?.material || item.material || 'N/A'}
    Finish: ${item.specs?.finish || 'N/A'}
    Dimensions: ${item.specs?.dimensions || 'N/A'}
-   Wholesale Price: ${hasPrice(item.wholesalePrice) ? `₹${item.wholesalePrice}/unit` : "On request"}
    Qty: ${item.quantity}
-   MOQ: ${item.moq}`
+   Link: https://www.divinehomeindia.com${productPath(item)}`
     ).join('\n\n');
   };
 
@@ -104,7 +102,7 @@ const Cart = () => {
         email: quotationForm.email || 'N/A',
         quantity: quotationForm.estimatedQuantity || `${cart.reduce((sum, item) => sum + item.quantity, 0)} units`,
         city: quotationForm.city,
-        instructions: `[BULK_CART_RFQ]\nQUOTATION REQUEST:\n\n${generateCartSummary()}\n\nSpecial Instructions: ${quotationForm.specialInstructions || 'None'}\n\nTotal Price: ₹${getTotalPrice()}`,
+        instructions: `[BULK_CART_RFQ]\nQUOTATION REQUEST (${cart.length} products):\n\n${generateCartSummary()}\n\nSpecial Instructions: ${quotationForm.specialInstructions || 'None'}`,
         leadType: 'bulk-cart',
         cartItems: cart.map(item => ({
           productId: item._id,
@@ -120,7 +118,7 @@ const Cart = () => {
           quantity: item.quantity,
           moq: item.moq || ''
         })),
-        totalPrice: getTotalPrice()
+        totalPrice: 0
       };
 
       const response = await fetch(`${API_BASE_URL}/api/leads`, {
@@ -134,7 +132,7 @@ const Cart = () => {
         throw new Error(result?.details || result?.error || `Request failed (${response.status})`);
       }
 
-      setToast({ message: 'Quotation request submitted successfully to Admin Panel!', type: 'success' });
+      setToast({ message: 'Thank you! Your quote request is in. We will reply on WhatsApp with trade prices and stock.', type: 'success' });
 
       // Clear cart and form after successful backend submission
       clearCart();
@@ -161,22 +159,29 @@ const Cart = () => {
       return;
     }
 
-    const whatsappMessage = `Hello! I would like to request a quotation for the following products:\n\n*QUOTATION REQUEST*\n━━━━━━━━━━━━━━━━━━━\n\n*Customer Details:*\n👤 Name: ${quotationForm.name}\n🏢 Company: ${quotationForm.company || 'N/A'}\n📱 Phone: ${quotationForm.phone}\n🏙️ City: ${quotationForm.city}\n\n*CART ITEMS (${cart.length} products):*\n━━━━━━━━━━━━━━━━━━━\n\n${generateCartSummary()}\n\n*REQUEST DETAILS:*\nEstimated Quantity: ${quotationForm.estimatedQuantity}\nSpecial Instructions: ${quotationForm.specialInstructions || 'None'}\n\n*TOTAL:*\n━━━━━━━━━━━━━━━━━━━\n📦 Total Items: ${cart.length}\n🔢 Total Quantity: ${cart.reduce((sum, item) => sum + item.quantity, 0)} units\n💰 Total Price: ₹${getTotalPrice()}\n\nPlease provide a detailed quotation and lead time. Thank you!`;
+    const whatsappMessage = `Hello! I would like to request a quotation for the following products:\n\n*QUOTATION REQUEST*\n━━━━━━━━━━━━━━━━━━━\n\n*Customer Details:*\n👤 Name: ${quotationForm.name}\n🏢 Company: ${quotationForm.company || 'N/A'}\n📱 Phone: ${quotationForm.phone}\n🏙️ City: ${quotationForm.city}\n\n*CART ITEMS (${cart.length} products):*\n━━━━━━━━━━━━━━━━━━━\n\n${generateCartSummary()}\n\n*REQUEST DETAILS:*\nEstimated Quantity: ${quotationForm.estimatedQuantity}\nSpecial Instructions: ${quotationForm.specialInstructions || 'None'}\n\n*TOTAL:*\n━━━━━━━━━━━━━━━━━━━\n📦 Products: ${cart.length}\n🔢 Total quantity: ${cart.reduce((sum, item) => sum + item.quantity, 0)}\n\nPlease share trade prices, stock and freight to my city. Thank you!`;
 
     window.open(`https://wa.me/918459495594?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
   };
 
+  const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+
   if (cart.length === 0) {
     return (
-      <div className="min-h-screen bg-[#FDFBF7] py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto text-center">
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mb-4">Your Cart</h1>
-          <p className="text-stone-600 text-lg mb-8">Your cart is empty. Start adding products!</p>
+      <div className="min-h-[70vh] bg-[#FDFBF7] py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-xl mx-auto text-center">
+          <p className="text-[11px] uppercase tracking-[0.3em] text-[#7a5c25] font-semibold mb-4">Quote basket</p>
+          <h1 className="font-serif text-4xl sm:text-5xl text-stone-900 mb-5 dhi-rise">Your basket is empty</h1>
+          <p className="text-stone-600 text-[15px] leading-relaxed mb-10">
+            Browse the catalogue and tap <strong className="text-stone-900">+ Add to quote</strong> on every piece you want.
+            Send the whole list in one go and we reply with trade prices, stock and freight to your city.
+          </p>
           <Link
             to="/collections"
-            className="inline-block bg-stone-900 hover:bg-[#3a2f24] text-white py-4 px-8 text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
+            className="dhi-btn inline-block bg-stone-900 text-white py-4 px-10 text-xs font-semibold uppercase tracking-[0.16em]"
+            style={{ '--btn-fill': '#7a5c25' }}
           >
-            Browse Collections
+            Browse the catalogue
           </Link>
         </div>
         {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
@@ -185,134 +190,127 @@ const Cart = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#FDFBF7] py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mb-8">Shopping Cart</h1>
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8 sm:mb-10 pb-6 border-b border-stone-200">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.3em] text-[#7a5c25] font-semibold mb-3">Request a quote</p>
+            <h1 className="font-serif text-4xl sm:text-5xl text-stone-900 dhi-rise">Your quote basket</h1>
+          </div>
+          <p className="text-sm text-stone-600">{cart.length} {cart.length === 1 ? 'product' : 'products'} · {totalQty} total qty</p>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Cart Items */}
-          <div className="lg:col-span-2 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+          {/* Items */}
+          <ul className="lg:col-span-2 divide-y divide-stone-200 border-y border-stone-200">
             {cart.map(item => (
-              <div key={item._id} className="bg-white rounded-2xl border border-stone-200/80 p-4 sm:p-6 flex gap-4 sm:gap-6">
-                {/* Product Image */}
-                <div className="w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0">
+              <li key={item._id} className="py-5 flex gap-4 sm:gap-6">
+                <Link to={productPath(item)} className="w-24 h-28 sm:w-32 sm:h-40 flex-shrink-0 overflow-hidden bg-[#EFE9DF]">
                   <img
                     src={img(item.images?.[0] || '/images/dhi/mango-wood-trays.jpg', 240)}
                     onError={onImgError(item.images?.[0] || '/images/dhi/mango-wood-trays.jpg')}
                     alt={item.title}
-                    className="w-full h-full object-cover rounded-xl"
+                    className="w-full h-full object-cover"
                   />
-                </div>
+                </Link>
 
-                {/* Product Details */}
-                <div className="flex-1">
-                  <Link
-                    to={productPath(item)}
-                    className="font-serif text-lg sm:text-xl font-bold text-stone-900 hover:text-[#7a5c25] transition-colors"
-                  >
-                    {item.designName || item.title}
+                <div className="flex-1 min-w-0 flex flex-col">
+                  <p className="text-[11px] uppercase tracking-[0.14em] text-stone-500">{item.series || item.category}</p>
+                  <Link to={productPath(item)} className="font-serif text-lg sm:text-xl text-stone-900 leading-snug mt-1 dhi-link self-start">
+                    {item.title}
                   </Link>
-                  <p className="text-xs uppercase tracking-wider text-stone-500 mt-1">{item.category}</p>
-                  <p className="text-sm text-stone-600 mt-1">SKU: {item.sku}</p>
-                  <p className="text-sm text-stone-600 mt-1">Series: {item.series || 'Elite Series'}</p>
+                  <p className="text-xs text-stone-500 mt-1">SKU {item.sku}{item.designNo ? ` · Design ${item.designNo}` : ''}</p>
 
-                  <div className="flex items-center justify-between mt-4 flex-wrap gap-4">
-                    <div>
-                      <span className="font-sans text-xl font-bold text-stone-900 tracking-tight">{priceLabel(item.wholesalePrice)}</span>
-                      <span className="text-xs text-stone-400 ml-2">per unit</span>
+                  <div className="mt-auto pt-4 flex items-center justify-between gap-4 flex-wrap">
+                    <div className="flex items-center gap-3">
+                      <span className="text-[11px] uppercase tracking-[0.12em] text-stone-500">Qty</span>
+                      <div className="flex items-center border border-stone-300 bg-white">
+                        <button
+                          type="button"
+                          aria-label={`Decrease quantity of ${item.title}`}
+                          onClick={() => updateQuantity(item._id, item.quantity - 1)}
+                          className="w-9 h-9 text-stone-700 hover:bg-stone-100 cursor-pointer"
+                        >−</button>
+                        <input
+                          type="number"
+                          min="1"
+                          inputMode="numeric"
+                          aria-label={`Quantity of ${item.title}`}
+                          value={item.quantity}
+                          onChange={(e) => {
+                            const n = parseInt(e.target.value, 10);
+                            if (!Number.isNaN(n) && n > 0) updateQuantity(item._id, Math.min(n, 99999));
+                          }}
+                          className="w-14 h-9 text-center text-sm font-semibold text-stone-900 border-x border-stone-300 focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+                        />
+                        <button
+                          type="button"
+                          aria-label={`Increase quantity of ${item.title}`}
+                          onClick={() => updateQuantity(item._id, item.quantity + 1)}
+                          className="w-9 h-9 text-stone-700 hover:bg-stone-100 cursor-pointer"
+                        >+</button>
+                      </div>
                     </div>
-
-                    {/* Quantity Control */}
-                    <div className="flex items-center gap-2 border border-stone-200 rounded-lg">
-                      <button
-                        onClick={() => updateQuantity(item._id, item.quantity - 1)}
-                        className="px-3 py-1 text-stone-600 hover:text-stone-900 transition-colors font-semibold"
-                      >
-                        −
-                      </button>
-                      <span className="px-3 py-1 font-semibold text-stone-900">{item.quantity}</span>
-                      <button
-                        onClick={() => updateQuantity(item._id, item.quantity + 1)}
-                        className="px-3 py-1 text-stone-600 hover:text-stone-900 transition-colors font-semibold"
-                      >
-                        +
-                      </button>
-                    </div>
-
-                    {/* Remove Button */}
                     <button
+                      type="button"
                       onClick={() => removeFromCart(item._id)}
-                      className="text-red-600 hover:text-red-700 text-sm font-medium transition-colors cursor-pointer"
+                      className="text-xs text-stone-500 hover:text-red-700 underline underline-offset-4 cursor-pointer"
                     >
                       Remove
                     </button>
                   </div>
                 </div>
-
-                {/* Total for Item */}
-                <div className="text-right">
-                  <p className="text-xs text-stone-500 mb-1">Subtotal</p>
-                  <p className="font-sans text-1xl sm:text-1xl font-bold text-stone-900 tracking-tight">
-                    {hasPrice(item.wholesalePrice) ? `₹${(item.wholesalePrice * item.quantity).toLocaleString()}` : "On request"}
-                  </p>
-                </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          {/* Cart Summary */}
-          <div className="lg:col-span-1">
-            <div className="bg-white rounded-2xl border border-stone-200/80 p-6 sticky top-24 space-y-6">
+          {/* Summary */}
+          <aside className="lg:col-span-1">
+            <div className="bg-white border border-stone-200 p-6 sm:p-7 lg:sticky lg:top-28 space-y-6">
               <div>
-                <h2 className="font-serif text-xl font-bold text-stone-900 mb-4">Order Summary</h2>
-
-                <div className="space-y-3 pb-4 border-b border-stone-200">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-stone-600">Items:</span>
-                    <span className="font-semibold text-stone-900">{cart.length}</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-stone-600">Total Units:</span>
-                    <span className="font-semibold text-stone-900">
-                      {cart.reduce((sum, item) => sum + item.quantity, 0)}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="py-4 border-b border-stone-200">
-                  <div className="flex justify-between items-center">
-                    <span className="text-lg font-semibold text-stone-900">Total:</span>
-                    <span className="font-sans text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">{getTotalPrice() > 0 ? `₹${getTotalPrice().toLocaleString()}` : "On request"}</span>
-                  </div>
-                </div>
+                <h2 className="font-serif text-2xl text-stone-900">One quote for everything</h2>
+                <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+                  Send this list and our Karol Bagh trade desk replies with dealer prices, stock and freight to your city, usually the same working day.
+                </p>
               </div>
+
+              <dl className="text-sm space-y-2 py-4 border-y border-stone-200">
+                <div className="flex justify-between"><dt className="text-stone-600">Products</dt><dd className="font-semibold text-stone-900">{cart.length}</dd></div>
+                <div className="flex justify-between"><dt className="text-stone-600">Total quantity</dt><dd className="font-semibold text-stone-900">{totalQty}</dd></div>
+                <div className="flex justify-between"><dt className="text-stone-600">Trade prices</dt><dd className="text-stone-900">Shared privately</dd></div>
+              </dl>
 
               <button
+                type="button"
                 onClick={() => setIsRFQOpen(true)}
-                className="w-full bg-[#C5A059] hover:bg-[#B8934A] text-white py-3.5 rounded-xl font-semibold text-sm uppercase tracking-wider transition-colors shadow-md cursor-pointer"
+                className="dhi-btn w-full bg-stone-900 text-white py-4 font-semibold text-xs uppercase tracking-[0.16em] cursor-pointer"
+                style={{ '--btn-fill': '#7a5c25' }}
               >
-                REQUEST QUOTATION
+                Request quotation
               </button>
 
               <Link
                 to="/collections"
-                className="block w-full text-center bg-stone-100 hover:bg-stone-200 text-stone-900 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider transition-colors"
+                className="block w-full text-center border border-stone-300 hover:border-stone-900 text-stone-900 py-3.5 font-semibold text-xs uppercase tracking-[0.16em] transition-colors"
               >
-                CONTINUE SHOPPING
+                Add more products
               </Link>
 
-              <div className="pt-4 border-t border-stone-200/80 text-xs text-stone-500 space-y-2">
-                <div className="flex items-start gap-2">
-                  <span>🛡️</span>
-                  <span>100% Bespoke Quality & Export Finish Guarantee</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <span>📦</span>
-                  <span>Packed in corrugated cartons for safe transit</span>
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={clearCart}
+                className="block mx-auto text-xs text-stone-500 hover:text-stone-900 underline underline-offset-4 cursor-pointer"
+              >
+                Clear basket
+              </button>
+
+              <ul className="pt-4 border-t border-stone-200 text-xs text-stone-600 space-y-1.5">
+                <li>Mix designs in one order</li>
+                <li>Packed in corrugated cartons for safe transit</li>
+                <li>Dispatched from New Delhi across India</li>
+              </ul>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
 
@@ -332,16 +330,16 @@ const Cart = () => {
             {/* Modal Body */}
             <div className="pt-2">
               <p className="text-[11px] uppercase tracking-[0.25em] text-[#7a5c25] font-bold mb-1">
-                B2B WHOLESALE TRADE DESK
+                B2B TRADE DESK
               </p>
               
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mb-4 pr-10">
-                Wholesale Bulk Enquiry
+                Request your quotation
               </h2>
 
               <div className="bg-stone-50/80 border border-stone-200 rounded-2xl p-3 mb-4">
                 <p className="text-[11px] uppercase tracking-widest font-bold text-stone-600 mb-1.5">
-                  ITEMS IN QUOTATION:
+                  PRODUCTS IN THIS QUOTE:
                 </p>
                 <ul className="space-y-0.5">
                   {cart.map((item) => (

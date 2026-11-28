@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useRef, useContext } from 'react';
-import { priceLabel, mrpLabel, hasPrice } from '../utils/price';
 import { useParams, Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import ProductGallery from '../components/ProductGallery';
 import RFQModal from '../components/RFQModal';
 import { CartContext } from '../context/CartContext';
-import { API_BASE_URL } from '../utils/api';
+import { cachedProducts, loadProducts } from '../utils/products';
 import { productPath, productSlug } from '../utils/slug';
 import { applyHead, setJsonLd } from '../components/Seo';
 import { productHead, productSchema } from '../seo/pages';
@@ -53,7 +52,7 @@ const FadeIn = ({ children, className = "", delay = 0, direction = "up" }) => {
 
 const ProductDetail = () => {
   const { id } = useParams();
-  const { addToCart } = useContext(CartContext);
+  const { cart, addToCart } = useContext(CartContext);
   const [product, setProduct] = useState(null);
   const [selectedImage, setSelectedImage] = useState(0);
   const [relatedProducts, setRelatedProducts] = useState([]);
@@ -68,11 +67,8 @@ const ProductDetail = () => {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    setLoading(true);
-
-    fetch(`${API_BASE_URL}/api/products`)
-      .then(res => res.json())
-      .then(data => {
+    // Use the cached list straight away (instant page), then refresh from the API with retries.
+    const show = (data) => {
         const list = Array.isArray(data) ? data : [];
         // New links use the title slug; old links used the Mongo _id, so accept both.
         const found = list.find(p => productSlug(p) === id || String(p._id) === String(id)) || null;
@@ -84,11 +80,17 @@ const ProductDetail = () => {
           setRelatedProducts([...sameCategory, ...others].slice(0, 4));
         }
         setLoading(false);
-      })
-      .catch(err => {
-        console.error("Error fetching catalog:", err);
-        setLoading(false);
+    };
+    const cached = cachedProducts();
+    if (cached) show(cached); else setLoading(true);
+    let alive = true;
+    loadProducts()
+      .then((data) => { if (alive) show(data); })
+      .catch((err) => {
+        console.error('Error fetching catalog:', err);
+        if (alive) setLoading(false);
       });
+    return () => { alive = false; };
   }, [id]);
 
   useEffect(() => {
@@ -116,6 +118,8 @@ const ProductDetail = () => {
       </div>
     );
   }
+
+  const inBasket = cart.some((i) => i._id === product._id);
 
   const handleMouseMove = (e) => {
     const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
@@ -145,7 +149,7 @@ DIVINE HOME INDIA - WHOLESALE SPEC SHEET
 Product: ${product.title}
 SKU: ${product.sku || "DHI-SKU"}
 Category: ${product.category}
-Wholesale Rate: ${hasPrice(product.wholesalePrice) ? `₹${product.wholesalePrice}/unit` : "On request"}
+Trade price: On request (WhatsApp +91 84594 95594)
 MOQ: ${product.moq || "On request"}
 
 TECHNICAL SPECIFICATIONS:
@@ -203,7 +207,7 @@ Email: wholesale@divinehomeindia.com
             <div className="border-y border-stone-200 py-4 flex items-end justify-between gap-4">
               <div>
                 <p className="text-xl sm:text-2xl text-stone-900">
-                  {hasPrice(product.wholesalePrice) ? `${priceLabel(product.wholesalePrice)} / unit` : 'Trade price on request'}
+                  Trade price on request
                 </p>
                 <p className="text-sm text-stone-600 mt-1">We reply on WhatsApp with dealer pricing and stock, usually the same day.</p>
               </div>
@@ -219,24 +223,36 @@ Email: wholesale@divinehomeindia.com
 
             {/* Actions */}
             <div className="space-y-3 pt-1">
+              {inBasket ? (
+                <Link
+                  to="/cart"
+                  className="w-full bg-stone-900 text-white py-4 text-xs font-semibold uppercase tracking-[0.14em] flex items-center justify-center gap-2"
+                >
+                  <span className={addedToCart ? 'dhi-pop inline-block' : 'inline-block'}>✓</span> In your quote basket · Request quote
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    addToCart(product);
+                    setAddedToCart(true);
+                    setTimeout(() => setAddedToCart(false), 2000);
+                  }}
+                  className="dhi-btn w-full bg-stone-900 text-white py-4 text-xs font-semibold uppercase tracking-[0.14em] cursor-pointer"
+                  style={{ '--btn-fill': '#7a5c25' }}
+                >
+                  + Add to quote basket
+                </button>
+              )}
+              <p className="text-xs text-stone-500 text-center">Add several products, then send one quote request.</p>
               <a
                 href={`https://wa.me/918459495594?text=${encodeURIComponent(`Hi! I'd like dealer pricing for ${product.title} (SKU: ${product.sku}).`)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full bg-stone-900 hover:bg-[#3a2f24] text-white py-4 text-xs font-semibold uppercase tracking-[0.14em] flex items-center justify-center gap-2 transition-colors"
+                className="w-full border border-stone-900 text-stone-900 hover:bg-stone-900 hover:text-white py-4 text-xs font-semibold uppercase tracking-[0.14em] flex items-center justify-center gap-2 transition-colors"
               >
-                Get dealer price on WhatsApp
+                Ask dealer price on WhatsApp
               </a>
-              <button
-                onClick={() => {
-                  addToCart(product);
-                  setAddedToCart(true);
-                  setTimeout(() => setAddedToCart(false), 2000);
-                }}
-                className="w-full border border-stone-900 text-stone-900 hover:bg-stone-900 hover:text-white py-4 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer"
-              >
-                {addedToCart ? 'Added to your quote list' : 'Add to quote list'}
-              </button>
               <div className="flex items-center gap-6 pt-1 text-sm">
                 <button onClick={handleDownloadSpecSheet} className="text-stone-700 underline underline-offset-4 decoration-stone-300 hover:decoration-stone-900 cursor-pointer">Download spec sheet</button>
                 <button onClick={handleShare} className="text-stone-700 underline underline-offset-4 decoration-stone-300 hover:decoration-stone-900 cursor-pointer">Share</button>

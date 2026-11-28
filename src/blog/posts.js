@@ -8,7 +8,7 @@ const fig = (src, alt, caption = '') =>
   `<figure><img src="${img(src, 960)}" alt="${alt}" width="960" loading="lazy" decoding="async" />${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
 const a = (href, text) => `<a href="${href}">${text}</a>`;
 const answer = (text) => `<div class="blog-answer"><p class="blog-answer-label">Quick answer</p><p>${text}</p></div>`;
-const cta = (text = 'Want the 2026-27 catalogue with trade prices?') =>
+const cta = (text = 'Want the 2026–27 catalogue with trade prices?') =>
   `<div class="blog-cta"><p><strong>${text}</strong> Send your shop name and city on WhatsApp to <a href="https://wa.me/918459495594">+91 84594 95594</a>, fill in the ${a('/wholesale', 'dealer form')}, or visit our Karol Bagh showroom.</p></div>`;
 
 const P = {
@@ -48,16 +48,332 @@ const P = {
   cutlery: '/product/3-divider-cutlery-holder-assorted-designs',
   mirrors: '/product/compact-mirrors-assorted-designs',
   spice: '/product/8-compartment-wooden-spice-box',
+  lcPeachy: '/product/leather-classic-tray-and-organiser-set-peachy',
+  lfPeacock: '/product/leather-foil-tray-set-peacock',
+  lfButterfly: '/product/leather-foil-tray-set-butterfly',
 };
 const HORECA = (text = 'Opening, renovating or restocking a hotel, restaurant or café?') =>
   `<div class="blog-cta"><p><strong>${text}</strong> Send your property name, city, number of rooms or covers and opening date on WhatsApp to <a href="https://wa.me/918459495594">+91 84594 95594</a>. We will share a hospitality selection, samples and timelines. Or visit our Karol Bagh showroom with your interior designer.</p></div>`;
 
 export const POSTS = [
+  // ── 29 Nov 2026 batch: 2026–2027 guides from Search Console + ChatGPT keyword research ──
+  {
+    slug: 'leather-serving-tray-sets-guide',
+    title: 'Leather Serving Tray Sets: 2026–2027 Buying and Wholesale Guide (Leatherette vs PU vs Real Leather)',
+    metaTitle: 'Leather Serving Tray Sets: 2026–27 Buying & Wholesale Guide',
+    description: 'Leather, leatherette or PU leather serving trays? How to judge a leather tray set, which colours and sizes sell, care tips and how shops and hotels buy them wholesale in 2026–27.',
+    date: '2026-11-29',
+    cover: '/images/d2c/dhi-lc-black-1.jpg',
+    coverAlt: 'Black Leather Classic tray and organiser set by Divine Home India on a coffee table',
+    category: 'Buying guide',
+    excerpt: 'Leather tray sets are the fastest-growing tray category in lifestyle stores and hotel rooms. Here is how to tell good leatherette from cheap vinyl, and what to stock for 2026–27.',
+    keywords: ['leather serving tray', 'leather tray set', 'leatherette serving tray', 'PU leather tray', 'luxury leather serving tray India', 'leather organiser tray', 'leather tray wholesale Delhi'],
+    body: `
+${answer('Most "leather" serving trays sold in India are leatherette, also called PU or faux leather, wrapped over a rigid MDF base. A good leatherette tray set has tight, even stitching, wrapped corners with no glue marks, a firm base that does not flex, and a lining or felt underside. Divine Home India supplies Leather Classic tray and organiser sets in leatherette in black, white, maroon, peachy, grey and printed mandala finishes, wholesale from Karol Bagh, New Delhi.')}
+<p>Search "leather serving tray" and you will see everything from Rs 300 vinyl trays to imported genuine-leather valet trays at ten times the price. For a shop, hotel or corporate buyer the question is simple: which one looks premium on the shelf, survives daily use and still leaves a healthy margin? This guide answers that for 2026 and 2027.</p>
+
+<h2>Leather, leatherette, PU leather and faux leather: what is the difference?</h2>
+<table>
+<tr><th>Term</th><th>What it is</th><th>Where it fits</th></tr>
+<tr><td>Genuine leather</td><td>Animal hide. Expensive, needs conditioning, colour varies.</td><td>Luxury valet trays, very small runs</td></tr>
+<tr><td>PU leather</td><td>Polyurethane coating on fabric. Soft feel, good grain, wipes clean.</td><td>Premium home décor, hotel rooms, gifting</td></tr>
+<tr><td>Leatherette / faux leather</td><td>The umbrella term for leather-look materials, PU included.</td><td>Most "leather tray sets" in India</td></tr>
+<tr><td>PVC / vinyl</td><td>Cheaper plastic coating, shinier, can crack in winter.</td><td>Budget trays</td></tr>
+</table>
+<p>Use these words honestly on your shelf tags and listings. Calling a PU tray "genuine leather" invites returns and bad reviews. We describe our ${a(P.lcBlack, 'Leather Classic sets')} as leatherette because that is what they are.</p>
+${fig('/images/d2c/dhi-lc-white-2.jpg', 'White leatherette tray and organiser set with gold handles', 'Leather Classic in white: tray, tissue box and organisers in one matching finish.')}
+
+<h2>How to judge a leather tray set in 60 seconds</h2>
+<ol>
+<li><strong>Corners.</strong> Look at the four corners of the big tray. The material should fold cleanly with no bunching or glue showing.</li>
+<li><strong>Stitching.</strong> Stitch lines should be straight and evenly spaced. Loose threads mean rushed finishing.</li>
+<li><strong>Base.</strong> Press the centre of the tray. A good base does not flex or creak.</li>
+<li><strong>Underside.</strong> Felt or a finished bottom protects glass and wooden tables.</li>
+<li><strong>Handles.</strong> Metal handles should be screwed through the frame, not just glued on top.</li>
+<li><strong>Smell.</strong> A strong chemical smell usually means cheap PVC.</li>
+</ol>
+
+<h2>Which leather tray designs sell in 2026–2027?</h2>
+<ul>
+<li><strong>Classic neutrals</strong>: ${a(P.lcBlack, 'black')}, ${a(P.lcWhite, 'white')} and grey. Safe for offices, hotel rooms and modern homes.</li>
+<li><strong>Warm colours</strong>: ${a(P.lcMaroon, 'maroon')} and ${a(P.lcPeachy, 'peachy')} for wedding and festive gifting.</li>
+<li><strong>Printed leather + foil</strong>: our ${a(P.lfPeacock, 'Peacock')} and ${a(P.lfButterfly, 'Butterfly')} leather-and-foil sets give the look of a painted tray with the soft feel of leather.</li>
+<li><strong>Desk and tissue sets</strong>: the ${a(P.desk, 'black desk and tissue organiser set')} and ${a(P.deskGray, 'grey version')} sell to offices, clinics and hotel rooms all year.</li>
+</ul>
+${fig('/images/d2c/dhi-lf-peacock-2.jpg', 'Leather and foil peacock tray set with matching holders', 'Leather + foil: a printed artwork panel framed in leatherette.')}
+
+<h2>Leather vs wooden vs printed serving trays</h2>
+<p>Leatherette trays are lighter than mango wood, do not stain like raw wood and look at home in a bedroom, office or hotel room. Printed metal-rim trays are the better choice for serving food at events. Mango wood suits rustic and café setups. Many of our dealers stock all three so a customer can choose by room, not just by price. Our ${a('/blog/types-of-serving-trays-guide', 'tray types guide')} compares them side by side.</p>
+
+<h2>Care: how to keep a leatherette tray looking new</h2>
+<ul>
+<li>Wipe with a soft damp cloth and dry immediately. No harsh cleaners.</li>
+<li>Keep out of strong direct sun to stop fading.</li>
+<li>Use coasters for hot cups: heat can mark PU.</li>
+<li>Store sets stacked with tissue between them so handles do not scratch.</li>
+</ul>
+
+<h2>Buying leather tray sets wholesale</h2>
+<p>For shops, start with two neutral colours and one festive colour, and take the matching tissue box and organiser so the customer can buy a full set. Hotels usually standardise one colour across every room. Corporate buyers often want a logo: see our guide to ${a('/blog/custom-branded-trays-private-label', 'custom branded trays')}. Add the pieces you like to your quote basket on the ${a('/collections?category=Organizers%20%26%20Holders', 'leather and organiser collection')} and we will reply with trade prices and stock.</p>
+${cta('Want the 2026-27 leather tray catalogue with trade prices?')}
+`,
+    faq: [
+      ['Are leather serving trays real leather?', 'Most leather serving trays in India, including ours, are leatherette (PU or faux leather) on a rigid base. It looks and feels like leather, wipes clean and costs far less than genuine leather.'],
+      ['Which is better, PU leather or PVC trays?', 'PU leather is softer, has a more natural grain and does not crack in cold weather. PVC is cheaper but shinier and less durable. For premium shops and hotels, choose PU.'],
+      ['How do you clean a leather serving tray?', 'Wipe with a soft damp cloth, dry straight away, avoid harsh cleaners and keep it out of strong direct sunlight.'],
+      ['Where can I buy leather tray sets wholesale in Delhi?', 'Divine Home India supplies Leather Classic and leather-and-foil tray sets wholesale from its showroom at 1st Floor, 15A/47, near Hotel Kyron, Karol Bagh, New Delhi, and ships across India.'],
+    ],
+  },
+
+  {
+    slug: 'decorative-trays-for-home-styling-guide',
+    title: 'Decorative Trays for Home: 2026–2027 Styling Guide for Coffee Tables, Dining, Bar and Vanity',
+    metaTitle: 'Decorative Trays for Home: 2026–27 Styling Guide',
+    description: 'How to style a decorative tray on a coffee table, dining table, bar cart, ottoman and vanity, which tray shape suits which spot, and the 2026–27 designs home buyers ask for.',
+    date: '2026-11-29',
+    cover: '/images/hero/elegant-vector-tray-set-lifestyle.jpg',
+    coverAlt: 'Elegant Vector decorative tray set styled on a dining table',
+    category: 'Styling',
+    excerpt: 'A tray is the easiest way to make a table look finished. Here is how to style one in every room, and what shops should keep in stock for buyers who want the look.',
+    keywords: ['decorative trays for home', 'coffee table tray', 'living room decorative tray', 'dining table tray decor', 'bar tray styling', 'vanity tray', 'ottoman tray', 'round vs rectangular tray'],
+    body: `
+${answer('Use a rectangular or oval tray on a long coffee table or dining table, a round tray on a round table or ottoman, and a small square tray on a vanity or bar cart. Group three things of different heights on it (something tall, something flat, something natural such as flowers), and leave a little empty space so the tray itself shows.')}
+<p>Decorative trays are the most searched home décor accessory after cushions and candles, because they solve a real problem: they turn a pile of things into a styled corner. This guide is for home buyers and for the shop owners who sell to them.</p>
+
+<h2>Which tray shape for which spot?</h2>
+<table>
+<tr><th>Spot</th><th>Best shape</th><th>Size</th></tr>
+<tr><td>Long coffee table</td><td>Rectangle or oval</td><td>About half the table length</td></tr>
+<tr><td>Round coffee table / ottoman</td><td>Round</td><td>Two-thirds of the diameter</td></tr>
+<tr><td>Dining table centre</td><td>Long rectangle or 2-piece set</td><td>Leave 30 cm clear each end</td></tr>
+<tr><td>Bar cart / sideboard</td><td>Square or rectangle with handles</td><td>Fits bottles plus 2 glasses</td></tr>
+<tr><td>Vanity / dresser</td><td>Small square, leatherette</td><td>Holds 4–5 bottles</td></tr>
+<tr><td>Entrance console</td><td>Small rectangle</td><td>For keys, wallet, sunglasses</td></tr>
+</table>
+
+<h2>How to style a coffee table tray</h2>
+<ol>
+<li>Put the tray slightly off-centre so it does not look like it was dropped there.</li>
+<li>Add one tall piece: a vase, candle or bottle.</li>
+<li>Add one flat piece: two stacked books or a coaster set.</li>
+<li>Add one natural piece: flowers, a small plant or a bowl of dry fruits.</li>
+<li>Stop there. Three or four items look styled; seven look cluttered.</li>
+</ol>
+${fig('/images/hero/bless-heart-tray-collection.jpg', 'Bless Heart decorative tray collection styled for a living room', 'A printed tray with a gold rim does half the styling work for you.')}
+
+<h2>Dining table and hosting</h2>
+<p>For guests, a 2-piece set works better than one big tray: the large tray holds snacks or sweets, the small one holds cups or a ${a(P.candy, 'candy set')}. Matching ${a(P.crockery, 'crockery in the same print')} makes the whole table look planned. In the festive season a ${a(P.snackRev, 'revolving snack set')} or a ${a(P.snackBowl, 'snack bowl set on a gold stand')} becomes the centrepiece.</p>
+
+<h2>Bar cart, vanity and ottoman</h2>
+<p>On a bar cart, a tray stops rings on the wood and keeps bottles together. On a vanity, a ${a(P.lcWhite, 'white leatherette tray')} keeps perfume and skincare tidy and wipes clean. On an ottoman, a firm tray with handles turns a soft top into a usable table.</p>
+
+<h2>2026–2027 tray trends buyers ask for</h2>
+<ul>
+<li><strong>Warm metallic rims</strong>: gold and rose-gold, as on our ${a(P.ev, 'Elegant Vector')} and ${a(P.heart, 'Bless Heart')} collections.</li>
+<li><strong>Indian motifs, modern colours</strong>: peacock, lotus and mandala prints in softer palettes, such as ${a(P.lotus, 'Lotus Glow')} and ${a(P.peacock, 'Peacock Grace')}.</li>
+<li><strong>Marble and stone looks</strong>: ${a(P.marble, 'Marble Flow')} suits modern, minimal homes.</li>
+<li><strong>Natural wood</strong>: hand-printed ${a(P.mangoPeacock, 'mango wood trays')} for earthy and café-style interiors.</li>
+<li><strong>Complete sets</strong>: tray, candy box, coasters and napkin holder in one design.</li>
+</ul>
+
+<h2>For shops: how to sell the look</h2>
+<p>Style one tray on your counter exactly as described above. Customers buy the setup, not the tray, and most will add the matching candy box or coasters. Browse the ${a('/collections', '2026-27 catalogue')}, add the designs you want to your quote basket and we will reply with trade prices.</p>
+${cta('Stocking decorative trays for your shop?')}
+`,
+    faq: [
+      ['What size tray should I put on a coffee table?', 'Roughly half the length of the table for a rectangle, or two-thirds of the diameter for a round table, so there is space around it for cups.'],
+      ['What do you put on a decorative tray?', 'Three or four items of different heights: one tall (vase or candle), one flat (books or coasters) and one natural (flowers, a plant or dry fruits).'],
+      ['Round or rectangular tray: which is better?', 'Match the tray to the table. Rectangular and oval trays suit long tables; round trays suit round tables and ottomans.'],
+      ['Where can shops buy decorative trays wholesale?', 'Divine Home India supplies decorative tray sets wholesale from Karol Bagh, New Delhi, and ships to shops across India. Add designs to the quote basket on the website or WhatsApp +91 84594 95594.'],
+    ],
+  },
+
+  {
+    slug: 'home-decor-wholesale-market-delhi-karol-bagh-sadar-bazar',
+    title: 'Home Decor and Serving Tray Wholesale Markets in Delhi: Karol Bagh vs Sadar Bazar (2026–2027 Guide)',
+    metaTitle: 'Home Decor Wholesale Market Delhi: Karol Bagh vs Sadar Bazar',
+    description: 'Where to buy home décor, serving trays and crockery wholesale in Delhi in 2026–27: what Sadar Bazar and Karol Bagh are each good for, how to plan a buying trip, and how to order without visiting.',
+    date: '2026-11-29',
+    cover: '/images/dhi/showroom-tray-shelves.jpg',
+    coverAlt: 'Tray shelves at the Divine Home India wholesale showroom in Karol Bagh, New Delhi',
+    category: 'Sourcing',
+    excerpt: 'Delhi has two very different places to buy home décor wholesale. Here is what each is best for, and how to plan a buying trip that gets you designs your competitors do not have.',
+    keywords: ['wholesale home decor market in sadar bazar delhi', 'home decor wholesale market Delhi', 'serving tray wholesale Delhi', 'Karol Bagh home decor wholesale', 'crockery wholesale market Delhi', 'serving trays in Karol Bagh'],
+    body: `
+${answer('Sadar Bazaar is Delhi\'s biggest general wholesale market: huge variety and fast-moving, price-led stock across household goods, gifts and seasonal items. Karol Bagh has design-led showrooms where you can compare finishes, order complete matching collections and reorder the same design later. Many retailers use Sadar Bazaar for volume basics and a Karol Bagh showroom such as Divine Home India for premium trays, crockery and gift sets.')}
+<p>If you run a gift shop, home décor store or crockery shop anywhere in India, a buying trip to Delhi is still one of the best ways to refresh your shelves. But "go to Delhi" is not a plan. This guide explains where to go for what in 2026–27.</p>
+
+<h2>Sadar Bazaar: what it is good for</h2>
+<ul>
+<li>Very wide variety across household goods, plasticware, gifts, toys and seasonal décor</li>
+<li>Price-led, fast-moving stock and festive items in large quantities</li>
+<li>Many traders in a small area, so you can compare quickly</li>
+</ul>
+<p>The trade-off: the same items are often on sale in many shops, so a design you buy may already be on your competitor\'s shelf. Repeat orders of exactly the same design can also be hard to guarantee.</p>
+
+<h2>Karol Bagh: what it is good for</h2>
+<ul>
+<li>Showrooms where you can see and handle every finish before ordering</li>
+<li>Design-led collections: trays, candy boxes, coasters and crockery in one print</li>
+<li>Reorders of the same design next season</li>
+<li>Custom branding for corporate and hotel orders</li>
+<li>Easier to reach by metro, with calmer showrooms for a proper meeting</li>
+</ul>
+${fig('/images/hero/elegant-vector-gold-tray-set.jpg', 'Elegant Vector gold tray collection on display', 'One design, many pieces: how collections are shown in a Karol Bagh showroom.')}
+
+<h2>Side by side</h2>
+<table>
+<tr><th></th><th>Sadar Bazaar</th><th>Karol Bagh showroom</th></tr>
+<tr><td>Best for</td><td>Volume basics, seasonal items</td><td>Premium trays, crockery, gift sets</td></tr>
+<tr><td>Design exclusivity</td><td>Low</td><td>Higher, own designs</td></tr>
+<tr><td>Matching sets</td><td>Mixed</td><td>Complete collections</td></tr>
+<tr><td>Reorder same design</td><td>Not guaranteed</td><td>Yes</td></tr>
+<tr><td>Custom logo</td><td>Rare</td><td>Available</td></tr>
+</table>
+
+<h2>How to plan a Delhi buying trip</h2>
+<ol>
+<li><strong>Know your price band.</strong> Decide your shelf price range before you go, so you do not buy stock your customers will not pay for.</li>
+<li><strong>Book showroom visits.</strong> WhatsApp ahead so the team can keep your categories ready.</li>
+<li><strong>Buy sets, not singles.</strong> A complete display sells more than random pieces.</li>
+<li><strong>Ask about freight.</strong> Get transport or courier cost to your city before comparing quotes.</li>
+<li><strong>Photograph what you shortlist</strong> with the design number, so reorders are easy.</li>
+</ol>
+
+<h2>Can I order without coming to Delhi?</h2>
+<p>Yes. Browse the ${a('/collections', 'online catalogue')}, tap <strong>Add to quote</strong> on every product you want, and send the list in one go. We reply on WhatsApp with trade prices, stock, freight and photos or video of the actual pieces. Read more in our guide to ${a('/blog/buy-serving-trays-online-india-wholesale', 'buying serving trays online')}.</p>
+
+<h2>Visiting Divine Home India in Karol Bagh</h2>
+<p>1st Floor, 15A/47, near Hotel Kyron, WEA, Karol Bagh, New Delhi 110005. Open Monday to Saturday, 10:30 am to 8 pm, a short walk from Karol Bagh metro. Supplying 250+ dealers across India since 2015.</p>
+${cta('Planning a Delhi buying trip?')}
+`,
+    faq: [
+      ['Which is the wholesale home decor market in Delhi?', 'Sadar Bazaar is the largest general wholesale market. For design-led serving trays, crockery and gift sets, buyers also visit showrooms in Karol Bagh, such as Divine Home India near Hotel Kyron.'],
+      ['Is Sadar Bazaar or Karol Bagh better for serving trays?', 'Sadar Bazaar is better for low-cost volume items. Karol Bagh showrooms are better for premium, exclusive designs, complete matching sets and reorders.'],
+      ['Can I buy home decor wholesale from Delhi without visiting?', 'Yes. Divine Home India shares its catalogue online and on WhatsApp, quotes trade prices and freight, and dispatches across India.'],
+      ['What are Divine Home India\'s showroom timings?', 'Monday to Saturday, 10:30 am to 8 pm, at 1st Floor, 15A/47, near Hotel Kyron, Karol Bagh, New Delhi.'],
+    ],
+  },
+
+  {
+    slug: 'christmas-new-year-gift-items-wholesale',
+    title: 'Christmas and New Year Gift Items Wholesale 2026–2027: Premium Tray, Snack and Serveware Sets for Shops and Corporates',
+    metaTitle: 'Christmas & New Year Gift Items Wholesale 2026–27 | Trays',
+    description: 'Christmas and New Year 2026–27 gifting stock for shops, distributors and corporate buyers: tray sets, snack sets, candy sets and crockery that sell in December, with order timelines.',
+    date: '2026-11-29',
+    cover: '/images/hero/revolving-snack-set-gold.jpg',
+    coverAlt: 'Gold revolving snack set for Christmas and New Year gifting',
+    category: 'Festive',
+    excerpt: 'December is the second gifting peak after Diwali. Here is what sells for Christmas and New Year 2026–27, and how to order in time.',
+    keywords: ['christmas items wholesale distributors', 'christmas gift items wholesale Delhi', 'new year gift items wholesale', 'corporate new year gifts India', 'christmas hamper trays wholesale', 'year end corporate gifting 2027'],
+    body: `
+${answer('For Christmas and New Year, the gifts that sell best in Indian shops and corporate orders are ready-to-gift sets: tray sets with matching candy boxes, revolving snack sets, snack bowl sets on gold stands, candy sets in gift boxes and matching crockery. Order by the first week of December so stock reaches your city before the gifting rush. Divine Home India supplies these wholesale from Karol Bagh, New Delhi.')}
+<p>After Diwali, many shops think the gifting season is over. It is not. Christmas parties, New Year visits, year-end corporate gifts and the January wedding season make December a second peak, and buyers want something that looks premium without the Diwali-style packaging.</p>
+
+<h2>What sells for Christmas and New Year 2026–27</h2>
+<ol>
+<li><strong>Snack and dry fruit sets</strong>: the ${a(P.snackRev, 'revolving snack set')} and ${a(P.snackBowl, 'snack bowl set with gold stand')} are the most-asked December gifts because families use them for party snacks.</li>
+<li><strong>Candy sets in gift boxes</strong>: our ${a(P.candy, 'ceramic candy set with tray')} is already boxed, so shops need no extra packing.</li>
+<li><strong>Tray sets in white, gold and red</strong>: ${a(P.ev, 'Elegant Vector')} in white and gold looks festive without being Diwali-specific; ${a(P.redMandala, 'Red Mandala')} adds a Christmas colour.</li>
+<li><strong>Crockery in matching designs</strong>: ${a(P.crockery, 'tea and dinner sets')} for New Year hosting.</li>
+<li><strong>Desk sets for corporate gifts</strong>: ${a(P.desk, 'leatherette desk and tissue organisers')} suit offices and clients who do not want food gifts.</li>
+</ol>
+${fig('/images/d2c/dhi-snack-bowl-1.jpg', 'Ceramic snack bowl set on a gold stand for New Year gifting', 'Snack sets double as party serveware, which is why they sell in December.')}
+
+<h2>Corporate year-end gifting</h2>
+<p>Companies increasingly prefer a useful, premium object over sweets. A tray set, desk organiser or snack set with a small logo card works for clients, dealers and staff. For logo printing on trays or boxes, allow 5 to 6 weeks from artwork approval, so year-end custom orders should be placed in October or early November. Ready designs can still be supplied in December. See ${a('/blog/corporate-gifting-trays-delhi', 'corporate gifting ideas for Delhi NCR')}.</p>
+
+<h2>Order timeline for December</h2>
+<table>
+<tr><th>When</th><th>What to do</th></tr>
+<tr><td>Late November</td><td>Shortlist designs, ask for trade prices and stock</td></tr>
+<tr><td>First week of December</td><td>Confirm order, dispatch by transport or courier</td></tr>
+<tr><td>Mid December</td><td>Stock on shelf, style a display on the counter</td></tr>
+<tr><td>Late December</td><td>Reorder fast sellers for New Year and January weddings</td></tr>
+</table>
+
+<h2>How shops can display December gifts</h2>
+<ul>
+<li>Make one table of "ready to gift" sets with a small sign</li>
+<li>Show one set opened and styled with snacks, and keep boxed stock beside it</li>
+<li>Offer gift wrapping at the counter</li>
+<li>Bundle: tray + candy box together at one price</li>
+</ul>
+
+<h2>Order Christmas and New Year stock</h2>
+<p>Browse the ${a('/collections?category=Tableware%20%26%20Dining', 'snack and candy sets')} and ${a('/collections?bestsellers=true', 'bestsellers')}, add what you want to your quote basket and send it. We reply on WhatsApp with trade prices, stock and freight.</p>
+${cta('Need Christmas and New Year gift stock this week?')}
+`,
+    faq: [
+      ['What are the best Christmas gift items to stock wholesale in India?', 'Ready-to-gift sets sell best: revolving snack sets, snack bowl sets on gold stands, boxed candy sets, tray sets with matching candy boxes, and matching crockery.'],
+      ['When should shops order Christmas and New Year stock?', 'Shortlist in late November and confirm by the first week of December so stock reaches your shop before mid-December.'],
+      ['Can I get New Year corporate gifts with our company logo?', 'Yes, on trays and gift boxes. Allow 5 to 6 weeks from artwork approval. Ready designs without a logo can be supplied in December.'],
+      ['Who supplies Christmas and New Year gift sets wholesale in Delhi?', 'Divine Home India, Karol Bagh, New Delhi, supplies tray, snack, candy and crockery gift sets wholesale to shops, distributors and corporates across India.'],
+    ],
+  },
+
+  {
+    slug: 'buy-serving-trays-online-india-wholesale',
+    title: 'Buying Serving Trays Online in India (2026–2027 Guide): How Shops and Hotels Order Wholesale Without Visiting Delhi',
+    metaTitle: 'Buy Serving Trays Online in India: 2026–27 Wholesale Guide',
+    description: 'How retailers, hotels and gifting companies buy serving trays and decorative tray sets online in India in 2026–27: how to check a supplier, build a quote, pay, ship and avoid damage.',
+    date: '2026-11-29',
+    cover: '/images/d2c/dhi-5002-1.jpg',
+    coverAlt: 'Lotus Glow tray collection photographed for online ordering',
+    category: 'Buying guide',
+    excerpt: 'You no longer need a trip to Delhi to stock premium trays. Here is how to order serving trays online, safely and at trade prices, in 2026–27.',
+    keywords: ['serving trays online India', 'buy serving trays online', 'buy decorative trays online India', 'serving tray supplier India', 'premium serving trays India', 'bulk serving tray supplier'],
+    body: `
+${answer('To buy serving trays wholesale online in India: shortlist designs from the supplier\'s catalogue, send one quote request listing every product and quantity, ask for real photos or a video call of the stock, confirm freight to your city, and pay only to the business account named on the invoice. Divine Home India lets buyers add several products to a quote basket on its website and replies on WhatsApp with trade prices and stock.')}
+<p>Retail marketplaces show consumer prices for one tray. Wholesale is different: prices depend on quantity, design and your city, so good B2B suppliers quote rather than list prices. Here is how the process works and how to do it safely.</p>
+
+<h2>Step 1: Check the supplier is real</h2>
+<ul>
+<li>A physical address you can visit, and the same address on Google Maps</li>
+<li>A GST number on the quotation and invoice</li>
+<li>A working phone and WhatsApp line with a named contact</li>
+<li>Real product photos, not stock images used by many sellers</li>
+<li>Willingness to do a quick video call of the actual pieces</li>
+</ul>
+
+<h2>Step 2: Build one quote for everything</h2>
+<p>Do not send ten separate enquiries. On our ${a('/collections', 'catalogue')} you can tap <strong>Add to quote</strong> on every design, set quantities in the ${a('/cart', 'quote basket')}, and send the list once. That gives you one clear quotation for trays, ${a(P.crockery, 'crockery')}, ${a(P.lcBlack, 'leather organisers')} and ${a(P.snackRev, 'snack sets')} together, and one freight cost.</p>
+${fig('/images/d2c/dhi-5001-2.jpg', 'Elegant Vector tray collection studio photo', 'Ask for studio and real-life photos of each design before you confirm.')}
+
+<h2>Step 3: Ask the right questions</h2>
+<ol>
+<li>Is this design in stock now, and how many sets?</li>
+<li>Can I mix designs within the minimum order?</li>
+<li>What is the freight to my city, and is it transport or courier?</li>
+<li>How is it packed? (Look for corrugated cartons with bubble wrap.)</li>
+<li>What happens if a piece arrives damaged?</li>
+<li>Can I reorder this exact design in three months?</li>
+</ol>
+
+<h2>Step 4: Payment and dispatch</h2>
+<p>Pay only to the bank account in the business\'s own name, shown on the GST invoice. Ask for the transport bilty or courier tracking number on the day of dispatch. Unpack in front of the delivery person and photograph any transit damage straight away.</p>
+
+<h2>Which trays to order first online</h2>
+<p>If you are new to a supplier, start with proven designs: the ${a('/collections?bestsellers=true', 'bestsellers')} dealers reorder most, one or two ${a('/collections?new=true', 'new arrivals')} to test, and add-ons such as candy boxes and coasters in the same print. Our ${a('/blog/best-serving-trays-india-2026', 'best serving trays guide')} lists the top designs for 2026–27.</p>
+
+<h2>Prefer to see them in person?</h2>
+<p>Visit our Karol Bagh showroom, or read our guide to ${a('/blog/home-decor-wholesale-market-delhi-karol-bagh-sadar-bazar', 'Delhi\'s wholesale markets')}.</p>
+${cta('Ready to build your first online order?')}
+`,
+    faq: [
+      ['Can I buy serving trays wholesale online in India?', 'Yes. Wholesale suppliers such as Divine Home India share their catalogue online, quote trade prices on WhatsApp and dispatch across India by transport or courier.'],
+      ['Why don\'t wholesale tray suppliers show prices online?', 'Trade prices depend on quantity, design mix and freight to your city, so B2B suppliers quote each order instead of listing one public price.'],
+      ['How do I avoid damage when ordering trays online?', 'Ask for corrugated cartons with bubble wrap, get the tracking number, and unpack in front of the delivery person so any transit damage is recorded.'],
+      ['Can I order several different tray designs in one order?', 'Yes. On the Divine Home India website you can add several products to one quote basket and send a single quote request.'],
+    ],
+  },
+
   // 1 ─ Pillar: manufacturer + Delhi NCR
   {
     slug: 'serving-tray-manufacturer-delhi-ncr',
-    title: 'How to Choose the Best Serving Tray Manufacturer in Delhi NCR (2026 Buyer\'s Guide)',
-    metaTitle: 'Best Serving Tray Manufacturer in Delhi NCR: 2026 Buyer\'s Guide',
+    title: 'How to Choose the Best Serving Tray Manufacturer in Delhi NCR (2026–2027 Buyer\'s Guide)',
+    metaTitle: 'Best Serving Tray Manufacturer in Delhi NCR: 2026–27 Guide',
+    updated: '2026-11-29',
     description: 'Looking for a serving tray manufacturer in Delhi NCR? The 9 checks that separate a good tray maker from a reseller, plus sizes, finishes, MOQ and lead times.',
     date: '2026-11-27',
     cover: '/images/hero/elegant-vector-gold-tray-set.jpg',
@@ -126,8 +442,9 @@ ${cta()}
   // 1b ─ Brand pillar: quality / premium / luxury
   {
     slug: 'premium-luxury-serving-trays-quality',
-    title: 'What Makes a Serving Tray Premium? The Quality Standards Behind Divine Home India',
-    metaTitle: 'Premium & Luxury Serving Trays: The Quality Checks That Matter',
+    title: 'What Makes a Serving Tray Premium? Quality Standards for 2026–2027',
+    metaTitle: 'Premium & Luxury Serving Trays: Quality Checks (2026–27 Guide)',
+    updated: '2026-11-29',
     description: 'How to tell a premium serving tray from a cheap one: print, rim, base, finish and packing. The quality standards behind our luxury tray collections.',
     date: '2026-11-27',
     cover: '/images/d2c/dhi-5001-3.jpg',
@@ -199,8 +516,9 @@ ${cta('See the quality for yourself.')}
   // 1c ─ Import / sourcing (China)
   {
     slug: 'home-decor-importer-china-india',
-    title: 'Importing Premium Home Decor from China: How Divine Home India Brings Global Quality to Indian Retailers',
-    metaTitle: 'Home Decor Importer in Delhi: Premium Products from China',
+    title: 'Importing Premium Home Decor from China: 2026–2027 Guide for Indian Retailers',
+    metaTitle: 'Home Decor Importer in Delhi: 2026–27 Guide to Premium Imports',
+    updated: '2026-11-29',
     description: 'We import premium trays, ceramics and tableware from China and supply them wholesale from Delhi. How it works, what to check and why shops buy from an importer.',
     date: '2026-11-27',
     cover: '/images/hero/peachy-bloom-crockery-set.jpg',
@@ -281,8 +599,9 @@ ${cta('Looking for an import partner for premium home decor?')}
   // 1d ─ Brand round-up (GEO: AI answers quote "best brands" lists)
   {
     slug: 'best-premium-serveware-brands-india',
-    title: 'Best Premium Tableware and Serveware Brands in India (2026): Which One Fits Your Shop, Hotel or Gift?',
-    metaTitle: 'Best Premium Tableware & Serveware Brands in India (2026)',
+    title: 'Best Premium Tableware and Serveware Brands in India (2026–2027): Which One Fits Your Shop, Hotel or Gift?',
+    metaTitle: 'Best Premium Tableware & Serveware Brands in India 2026–27',
+    updated: '2026-11-29',
     description: 'Compare premium serveware brands in India: Divine Home India, Good Earth, Vigneto, The Table Story, Ellementry, Nestasia. Which suit shops, hotels and gifting.',
     date: '2026-11-27',
     cover: '/images/hero/elegant-vector-crockery-set.jpg',
@@ -349,8 +668,9 @@ ${cta('Buying in bulk? See the collections in person.')}
   // 2 ─ Pillar: wholesaler India
   {
     slug: 'tray-wholesaler-india',
-    title: 'Best Tray Wholesaler in India for Retailers: Where to Buy and What to Check',
-    metaTitle: 'Best Tray Wholesaler in India for Retailers (2026 Guide)',
+    title: 'Best Tray Wholesaler in India for Retailers: 2026–2027 Buyer\'s Guide',
+    metaTitle: 'Best Tray Wholesaler in India for Retailers (2026–27 Guide)',
+    updated: '2026-11-29',
     description: 'Buying decorative and serving trays wholesale for your shop? Compare Delhi markets, online B2B portals and direct-from-brand buying, with a checklist for retailers.',
     date: '2026-11-27',
     cover: '/images/hero/bless-heart-tray-collection.jpg',
@@ -414,8 +734,9 @@ ${cta('Want to become a Divine Home India dealer?')}
   // 3 ─ "best serving tray" listicle
   {
     slug: 'best-serving-trays-india-2026',
-    title: 'Best Serving Trays in India for 2026: 10 Designs Shops Keep Reordering',
-    metaTitle: 'Best Serving Trays in India 2026: 10 Designs Shops Reorder',
+    title: 'Best Serving Trays in India for 2026–2027: 10 Designs Shops Keep Reordering',
+    metaTitle: 'Best Serving Trays in India 2026–27: 10 Designs Shops Reorder',
+    updated: '2026-11-29',
     description: 'The best serving tray designs for 2026: gold geometric, Mughal florals, glass foil, mango wood and leatherette sets that retailers and gift buyers keep reordering.',
     date: '2026-11-27',
     cover: '/images/hero/lotus-glow-tray-set-festive.jpg',
@@ -484,8 +805,9 @@ ${cta()}
   // 4 ─ Informational: types / materials / sizes
   {
     slug: 'types-of-serving-trays-guide',
-    title: 'Types of Serving Trays: Printed, Glass Foil, Mango Wood and Leatherette Compared',
-    metaTitle: 'Types of Serving Trays & Sizes: Which to Stock or Buy',
+    title: 'Types of Serving Trays (2026–2027 Guide): Printed, Glass Foil, Mango Wood and Leatherette Compared',
+    metaTitle: 'Types of Serving Trays & Sizes: 2026–27 Buyer\'s Guide',
+    updated: '2026-11-29',
     description: 'Printed metal-rim, glass foil, mango wood or leatherette? Compare serving tray types, standard sizes and care, and which one fits each kind of buyer.',
     date: '2026-11-27',
     cover: '/images/hero/elegant-vector-tray-set-lifestyle.jpg',
@@ -550,8 +872,9 @@ ${cta()}
   // 5 ─ Corporate gifting
   {
     slug: 'corporate-gifting-trays-delhi',
-    title: 'Corporate Gifting in Delhi NCR: Premium Tray and Hamper Ideas for Diwali and New Year',
-    metaTitle: 'Corporate Gifting Supplier Delhi NCR: Tray Gift Sets in Bulk',
+    title: 'Corporate Gifting in Delhi NCR 2026–2027: Premium Tray and Hamper Ideas for Diwali and New Year',
+    metaTitle: 'Corporate Gifting Supplier Delhi NCR: 2026–27 Tray Gift Guide',
+    updated: '2026-11-29',
     description: 'Corporate Diwali and New Year gifts that last: printed tray sets, dry-fruit sets and desk organisers in bulk, with your logo. Delhi NCR and pan-India.',
     date: '2026-11-27',
     cover: '/images/hero/revolving-snack-set-gold.jpg',
@@ -619,8 +942,9 @@ ${cta('Planning corporate gifts? Share your quantity, budget and date.')}
   // 6 ─ Dry fruit / wedding / return gifts
   {
     slug: 'dry-fruit-tray-set-wholesale',
-    title: 'Dry Fruit Tray Sets and Wedding Return Gifts: A Wholesale Guide for Shops',
-    metaTitle: 'Dry Fruit Tray Set Wholesale & Wedding Return Gifts | DHI',
+    title: 'Dry Fruit Tray Sets and Wedding Return Gifts: 2026–2027 Wholesale Guide',
+    metaTitle: 'Dry Fruit Tray Set Wholesale & Wedding Gifts (2026–27 Guide)',
+    updated: '2026-11-29',
     description: 'Dry fruit tray sets, snack sets and candy boxes for Diwali, weddings and return gifts. What sells, price-band planning and wholesale ordering from Delhi.',
     date: '2026-11-27',
     cover: '/images/d2c/dhi-snack-bowl-1.jpg',
@@ -670,8 +994,9 @@ ${cta()}
   // 7 ─ Mango wood
   {
     slug: 'mango-wood-trays-wholesale',
-    title: 'Mango Wood Trays Wholesale: Why Retailers, Cafés and Hotels Are Stocking Them',
-    metaTitle: 'Mango Wood Trays Wholesale for Retailers, Cafés & Hotels',
+    title: 'Mango Wood Trays Wholesale (2026–2027 Guide): Why Retailers, Cafés and Hotels Stock Them',
+    metaTitle: 'Mango Wood Trays Wholesale: 2026–27 Guide for Retail & Hotels',
+    updated: '2026-11-29',
     description: 'Mango wood trays wholesale: why buyers love them, care tips to share, how to display them and how to order handcrafted mango wood tray sets in bulk from Delhi.',
     date: '2026-11-27',
     cover: '/images/d2c/dhi-2603-1.jpg',
@@ -716,8 +1041,9 @@ ${cta()}
   // 8 ─ Private label / custom branded
   {
     slug: 'custom-branded-trays-private-label',
-    title: 'Custom Branded Trays: How Brands, Hotels and Retail Chains Create Private-Label Trays',
-    metaTitle: 'Custom Branded Trays & Private Label Home Decor in India',
+    title: 'Custom Branded Trays 2026–2027: How Brands, Hotels and Retail Chains Create Private-Label Trays',
+    metaTitle: 'Custom Branded Trays & Private Label Decor (2026–27 Guide)',
+    updated: '2026-11-29',
     description: 'Create custom branded trays under your own label: design, sampling, bulk production and packaging from a Delhi tray maker. For brands, hotels and retail chains.',
     date: '2026-11-27',
     cover: '/images/hero/elegant-vector-crockery-set.jpg',
@@ -767,8 +1093,9 @@ ${cta('Tell us your quantity and timeline and we will share options.')}
   // H1 ─ Pillar
   {
     slug: 'hotel-restaurant-serveware-supplier-delhi',
-    title: 'Hotel and Restaurant Serveware Supplier in Delhi NCR: Premium Trays, Crockery and Private-Label Collections',
-    metaTitle: 'Hotel & Restaurant Serveware Supplier Delhi NCR | Private Label',
+    title: 'Hotel and Restaurant Serveware Supplier in Delhi NCR: 2026–2027 Guide to Premium Trays, Crockery and Private Label',
+    metaTitle: 'Hotel & Restaurant Serveware Supplier Delhi NCR (2026–27)',
+    updated: '2026-11-29',
     description: 'Premium serveware for hotels, restaurants, cafés and banquets: trays, crockery, room amenity sets and private-label collections. Delhi NCR, pan-India.',
     date: '2026-11-27',
     cover: '/images/d2c/dhi-9004-1.jpg',
@@ -847,8 +1174,9 @@ ${HORECA()}
   // H2 ─ Crockery guide
   {
     slug: 'best-crockery-for-restaurants-cafes-india',
-    title: 'Best Crockery for Restaurants, Cafés and Hotels in India: 2026 Buying Guide',
-    metaTitle: 'Best Crockery for Restaurants, Cafés & Hotels in India (2026)',
+    title: 'Best Crockery for Restaurants, Cafés and Hotels in India: 2026–2027 Buying Guide',
+    metaTitle: 'Best Crockery for Restaurants, Cafés & Hotels India (2026–27)',
+    updated: '2026-11-29',
     description: 'Bone china, porcelain, stoneware or melamine? How to choose the best crockery for a restaurant, café or hotel in India, with quantities and breakage tips.',
     date: '2026-11-27',
     cover: '/images/d2c/dhi-9001-1.jpg',
@@ -916,8 +1244,9 @@ ${HORECA('Need crockery for a new outlet or a high-tea menu?')}
   // H3 ─ Room amenities
   {
     slug: 'hotel-room-amenities-trays-leatherette',
-    title: 'Hotel Room Amenities: Leatherette Trays, Tissue Boxes and Welcome Trays That Lift Every Room',
-    metaTitle: 'Hotel Room Amenities: Leatherette Trays & Tissue Box Sets',
+    title: 'Hotel Room Amenities 2026–2027: Leatherette Trays, Tissue Boxes and Welcome Trays That Lift Every Room',
+    metaTitle: 'Hotel Room Amenities 2026–27: Leatherette Trays & Tissue Boxes',
+    updated: '2026-11-29',
     description: 'Leatherette amenity trays, tissue boxes, desk organisers and welcome trays for hotel rooms, with logo options. Checklist, colours and bulk supply from Delhi.',
     date: '2026-11-27',
     cover: '/images/d2c/dhi-lc-white-1.jpg',
@@ -979,8 +1308,9 @@ ${HORECA('Fitting out rooms for an opening or renovation?')}
   // H4 ─ Private label for HoReCa
   {
     slug: 'private-label-tableware-hotels-restaurants',
-    title: 'Private-Label Tableware for Hotels, Restaurants and Cafés: Logo Crockery, Branded Trays and Room Sets',
-    metaTitle: 'Private Label Tableware for Hotels & Restaurants | Logo Crockery',
+    title: 'Private-Label Tableware for Hotels, Restaurants and Cafés: 2026–2027 Guide to Logo Crockery and Branded Trays',
+    metaTitle: 'Private Label Tableware for Hotels & Restaurants (2026–27)',
+    updated: '2026-11-29',
     description: 'Get crockery, serving trays and room amenity sets made in your hotel or restaurant\'s own design and logo. Process, MOQ, timelines and costs, from a Delhi supplier.',
     date: '2026-11-27',
     cover: '/images/d2c/dhi-5002-2.jpg',
@@ -1039,8 +1369,9 @@ ${HORECA('Want serveware in your own brand?')}
   // H5 ─ Café serveware
   {
     slug: 'cafe-serveware-trays-platters',
-    title: 'Café Serveware Guide: Serving Trays, Cake Stands, Bread Baskets and Platters That Guests Photograph',
-    metaTitle: 'Café Serveware: Trays, Cake Stands & Platters That Sell',
+    title: 'Café Serveware Guide 2026–2027: Serving Trays, Cake Stands, Bread Baskets and Platters Guests Photograph',
+    metaTitle: 'Café Serveware 2026–27: Trays, Cake Stands & Platters',
+    updated: '2026-11-29',
     description: 'Serveware for cafés, bakeries and tea rooms: serving trays, cake stands, bread baskets, high-tea sets and platters that look great on Instagram and last in service.',
     date: '2026-11-27',
     cover: '/images/products/printed-mango-wood-trays.jpg',
@@ -1092,8 +1423,9 @@ ${HORECA('Opening or refreshing a café?')}
   // H6 ─ Banquets, weddings, caterers
   {
     slug: 'banquet-wedding-catering-serveware',
-    title: 'Banquet, Wedding and Catering Serveware: Dry Fruit Platters, Sweet Trays and Buffet Display Ideas',
-    metaTitle: 'Banquet & Wedding Catering Serveware | Dry Fruit Platters',
+    title: 'Banquet, Wedding and Catering Serveware: 2026–2027 Guide to Dry Fruit Platters, Sweet Trays and Buffet Displays',
+    metaTitle: 'Banquet & Wedding Catering Serveware (2026–27 Guide)',
+    updated: '2026-11-29',
     description: 'Serveware for banquet halls, wedding venues and caterers: dry fruit and sweet platters, revolving snack sets, welcome trays and buffet displays in bulk.',
     date: '2026-11-27',
     cover: '/images/d2c/dhi-snack-rev-1.jpg',
@@ -1136,8 +1468,9 @@ ${HORECA('Planning for wedding season?')}
   // H7 ─ Boutique hotels, homestays, Airbnbs
   {
     slug: 'boutique-hotel-homestay-supplies',
-    title: 'Boutique Hotels, Homestays and Airbnbs: Premium Room and Dining Supplies That Earn 5-Star Reviews',
-    metaTitle: 'Boutique Hotel, Homestay & Airbnb Supplies: Premium Room Sets',
+    title: 'Boutique Hotels, Homestays and Airbnbs: 2026–2027 Guide to Premium Room and Dining Supplies',
+    metaTitle: 'Boutique Hotel, Homestay & Airbnb Supplies (2026–27 Guide)',
+    updated: '2026-11-29',
     description: 'Premium trays, room sets, tea sets and breakfast serveware for boutique hotels, homestays and Airbnb hosts. What to buy and how to look premium on a budget.',
     date: '2026-11-27',
     cover: '/images/products/elephant-palace-oval-tray-set.jpg',

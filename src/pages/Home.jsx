@@ -7,6 +7,8 @@ import { API_BASE_URL } from '../utils/api';
 import { FAQ } from '../seo/pages';
 import { POSTS, postPath } from '../blog/posts';
 import { img, srcSet, onImgError } from '../utils/img';
+import Reveal from '../components/Reveal';
+import { useProducts, isNewArrival, isBestseller, byPhotoFirst } from '../utils/products';
 
 const FadeIn = ({ children, className = "", delay = 0, direction = "up" }) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -50,7 +52,7 @@ const FadeIn = ({ children, className = "", delay = 0, direction = "up" }) => {
 };
 
 const Home = () => {
-  const [products, setProducts] = useState([]);
+  const { products, loading: productsLoading } = useProducts();
   const [reels, setReels] = useState([]);
   const [heroBanners, setHeroBanners] = useState([]);
   const [pageImages, setPageImages] = useState({
@@ -76,11 +78,6 @@ const Home = () => {
       .then(res => res.json())
       .then(data => setHeroBanners(Array.isArray(data) ? data : []))
       .catch(err => console.error('Failed to load banners', err));
-
-    fetch(`${API_BASE_URL}/api/products`)
-      .then(res => res.json())
-      .then(data => setProducts(data))
-      .catch(err => console.error('Failed to load products', err));
 
     fetch(`${API_BASE_URL}/api/reels`)
       .then(res => res.json())
@@ -138,15 +135,16 @@ const Home = () => {
     }
   };
 
+  // Real categories from the catalogue (these used to link design names as categories, which showed 0 products)
   const categories = [
-    { name: "Elegant Vector", designs: "10 Designs", image: "/images/d2c/dhi-5001-1.jpg" },
-    { name: "Lotus Glow", designs: "5 Designs", image: "/images/d2c/dhi-5002-1.jpg" },
-    { name: "Peachy Bloom", designs: "3 Designs", image: "/images/d2c/dhi-5003-1.jpg" },
-    { name: "Peacock Grace", designs: "3 Designs", image: "/images/d2c/dhi-5004-1.jpg" },
-    { name: "Ikket", designs: "2 Designs", image: "/images/d2c/dhi-5006-1.jpg" },
-    { name: "Marble Flow", designs: "2 Designs", image: "/images/d2c/dhi-5007-1.jpg" },
-    { name: "Leather Classic Black", designs: "3 Designs", image: "/images/d2c/dhi-lc-black-1.jpg" },
-    { name: "Leather Classic Maroon", designs: "1 Design", image: "/images/d2c/dhi-lc-maroon-1.jpg" }
+    { name: "Decorative Tray Sets", designs: "Ellite · Premium · Glass Foil", image: "/images/d2c/dhi-5001-1.jpg", to: "/collections?category=Trays%20%26%20Serving%20Platters" },
+    { name: "Mango Wood Trays", designs: "Hand-printed", image: "/images/d2c/dhi-2603-1.jpg", to: "/collections?category=Artisan%20Trays%20%26%20Platters" },
+    { name: "Leatherette Organisers", designs: "Leather Classic", image: "/images/d2c/dhi-lc-black-1.jpg", to: "/collections?category=Organizers%20%26%20Holders" },
+    { name: "Snack & Candy Sets", designs: "Festive & gifting", image: "/images/d2c/dhi-snack-rev-1.jpg", to: "/collections?category=Tableware%20%26%20Dining" },
+    { name: "Crockery", designs: "Matching designs", image: "/images/d2c/dhi-9001-1.jpg", to: "/collections?category=Crockery" },
+    { name: "New Arrivals", designs: "Latest designs", image: "/images/d2c/dhi-5002-1.jpg", to: "/collections?new=true" },
+    { name: "Bestsellers", designs: "Most reordered", image: "/images/d2c/dhi-5004-1.jpg", to: "/collections?bestsellers=true" },
+    { name: "Elegant Vector", designs: "Signature print", image: "/images/d2c/dhi-5007-1.jpg", to: "/collections?series=Ellite%20Series&design=Elegant%20Vector" }
   ];
 
   const wholesaleLines = [
@@ -163,9 +161,8 @@ const Home = () => {
   const faqs = FAQ.slice(0, 4).map(([q, a]) => ({ q, a }));
 
   // Dynamic filtering based on admin badge tags
-  const hasD2c = (p) => (p.images?.[0] || '').includes('/d2c/') ? 1 : 0;
-  const bestsellers = products.filter(p => p.badge && p.badge.toUpperCase() === 'BESTSELLER').sort((a, b) => hasD2c(b) - hasD2c(a));
-  const newArrivals = products.filter(p => p.badge && p.badge.toUpperCase() === 'NEW ARRIVAL');
+  const bestsellers = products.filter(isBestseller).sort(byPhotoFirst);
+  const newArrivals = products.filter(isNewArrival).sort(byPhotoFirst);
 
   // Only show products with correct badges - no fallback
   const displayBestsellers = bestsellers;
@@ -219,7 +216,7 @@ const Home = () => {
           <FadeIn direction="up" delay={200}>
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-6 items-start">
               {categories.map((cat, index) => (
-                <Link to={`/collections?category=${encodeURIComponent(cat.name)}`} key={index} className="group flex flex-col items-center cursor-pointer">
+                <Link to={cat.to} key={index} className="group flex flex-col items-center cursor-pointer">
                   <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden p-1 bg-white border border-stone-200 shadow-sm group-hover:border-[#C5A059] transition-all duration-300 mb-2.5 sm:mb-3">
                     <img src={img(cat.image, 240)} onError={onImgError(cat.image)} alt={`${cat.name} decorative tray set`} loading="lazy" className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500" />
                   </div>
@@ -234,9 +231,25 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Slow marquee band of what we make */}
+      <div className="border-y border-stone-200 bg-[#F4EFE7] overflow-hidden py-4" aria-hidden="true">
+        <div className="dhi-marquee">
+          {[0, 1].map((k) => (
+            <div key={k} className="flex items-center shrink-0">
+              {['Decorative Tray Sets', 'Mango Wood Trays', 'Leatherette Organisers', 'Fine Crockery', 'Snack & Candy Sets', 'Corporate Gifting', 'Hotel & Café Serveware', 'Private Label'].map((t) => (
+                <span key={t} className="flex items-center font-serif text-lg sm:text-2xl text-stone-800 whitespace-nowrap">
+                  <span className="px-6 sm:px-10">{t}</span>
+                  <span className="text-[#C5A059] text-sm">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* 4. New Wholesale Arrivals Section */}
-      <FadeIn direction="right">
-        <section className="py-16 sm:py-20 bg-white border-y border-stone-200 relative overflow-hidden">
+      <div>
+        <section className="py-16 sm:py-20 bg-white border-b border-stone-200 relative overflow-hidden">
           
           
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -244,20 +257,21 @@ const Home = () => {
             {/* Section Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 pb-6 border-b border-stone-200">
               <div>
-                <h2 className="font-serif text-3xl sm:text-[44px] leading-[1.1] text-stone-900">
+                <Reveal as="h2" variant="line" className="font-serif text-3xl sm:text-[44px] leading-[1.1] text-stone-900">
                   New Wholesale Arrivals
-                </h2>
+                </Reveal>
+                <Reveal variant="up" className="mt-4"><span className="dhi-rule" /></Reveal>
                 <p className="text-[15px] text-stone-600 mt-3 max-w-xl">
                   The latest tray designs, serving sets and gift lines added to our wholesale range.
                 </p>
               </div>
 
               <div className="flex items-center gap-3">
-                <Link 
-                  to="/collections" 
+                <Link
+                  to="/collections?new=true"
                   className="text-sm font-semibold text-stone-900 underline underline-offset-[6px] decoration-stone-400 hover:decoration-stone-900 flex items-center gap-2 group"
                 >
-                  <span>View Full Catalog</span>
+                  <span>All new arrivals</span>
                   <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
                 </Link>
                 <div className="flex items-center gap-2">
@@ -284,30 +298,39 @@ const Home = () => {
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
               {displayNewArrivals.length > 0 ? (
-                displayNewArrivals.map(product => (
-                  <div key={product._id} className="w-[68%] sm:w-[280px] lg:w-[300px] flex-shrink-0 snap-start">
+                displayNewArrivals.map((product, i) => (
+                  <Reveal key={product._id} delay={Math.min(i, 4) * 100} className="w-[68%] sm:w-[280px] lg:w-[300px] flex-shrink-0 snap-start">
                     <ProductCard product={product} />
+                  </Reveal>
+                ))
+              ) : productsLoading || !products.length ? (
+                Array.from({ length: 4 }).map((_, i) => (
+                  <div key={i} className="w-[68%] sm:w-[280px] lg:w-[300px] flex-shrink-0">
+                    <div className="aspect-[4/5] dhi-shimmer" />
+                    <div className="h-3 w-1/3 mt-4 dhi-shimmer" />
+                    <div className="h-4 w-4/5 mt-2 dhi-shimmer" />
                   </div>
                 ))
               ) : (
-                <div className="w-full text-center py-12 text-stone-400">
-                  <p className="text-sm font-serif">No new arrivals available yet.</p>
+                <div className="w-full text-center py-12 text-stone-500">
+                  <Link to="/collections" className="text-sm font-serif underline underline-offset-4">See the full 2026-27 catalogue</Link>
                 </div>
               )}
             </div>
 
           </div>
         </section>
-      </FadeIn>
+      </div>
 
       {/* 5. Explore Our Wholesale Lines Section */}
       <section className="py-16 sm:py-24 bg-[#F4EFE7]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-14">
             <div className="max-w-xl">
-              <h2 className="font-serif text-3xl sm:text-[44px] leading-[1.1] text-stone-900">
+              <Reveal as="h2" variant="line" className="font-serif text-3xl sm:text-[44px] leading-[1.1] text-stone-900">
                 Shop by design
-              </h2>
+              </Reveal>
+              <Reveal variant="up" className="mt-4"><span className="dhi-rule" /></Reveal>
               <p className="text-[15px] text-stone-600 mt-3 leading-relaxed">
                 Every print comes as a full matching set: trays, candy box, coasters and holders, so a shop shelf looks complete.
               </p>
@@ -324,9 +347,11 @@ const Home = () => {
                 to={`/collections?series=${encodeURIComponent(line.series)}&design=${encodeURIComponent(line.name)}`}
                 className="group block"
               >
-                <div className="aspect-[4/5] overflow-hidden bg-[#E9E2D6]">
-                  <img src={img(line.image, 960)} srcSet={srcSet(line.image, [480, 960])} sizes="(min-width: 768px) 33vw, 100vw" onError={onImgError(line.image)} alt={`${line.name} tray collection`} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]" />
-                </div>
+                <Reveal variant="mask" delay={(idx % 4) * 120} className="aspect-[4/5] bg-[#E9E2D6]">
+                  <div className="w-full h-full overflow-hidden">
+                    <img src={img(line.image, 960)} srcSet={srcSet(line.image, [480, 960])} sizes="(min-width: 768px) 33vw, 100vw" onError={onImgError(line.image)} alt={`${line.name} tray collection`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                  </div>
+                </Reveal>
                 <div className="pt-4">
                   <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
                     <h3 className="font-serif text-lg sm:text-[22px] text-stone-900 leading-tight">{line.name}</h3>
@@ -346,15 +371,16 @@ const Home = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
               <div>
-                <h2 className="font-serif text-3xl sm:text-[44px] leading-[1.1] text-stone-900">
+                <Reveal as="h2" variant="line" className="font-serif text-3xl sm:text-[44px] leading-[1.1] text-stone-900">
                   Our Wholesale Bestsellers
-                </h2>
+                </Reveal>
+                <Reveal variant="up" className="mt-4"><span className="dhi-rule" /></Reveal>
                 <p className="text-[15px] text-stone-600 mt-3">
                   The tray sets, snack sets and organisers our dealers reorder most.
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <Link to="/collections" className="text-sm font-semibold text-stone-900 underline underline-offset-[6px] decoration-stone-400 hover:decoration-stone-900">
+                <Link to="/collections?bestsellers=true" className="text-sm font-semibold text-stone-900 underline underline-offset-[6px] decoration-stone-400 hover:decoration-stone-900">
                   View all
                 </Link>
                 <div className="flex items-center gap-2">
