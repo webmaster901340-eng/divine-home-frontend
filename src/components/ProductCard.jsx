@@ -31,7 +31,7 @@ const ProductCard = ({ product }) => {
 
   return (
     <>
-      <article className="group w-full flex flex-col h-full">
+      <article className="group w-full min-w-0 flex flex-col h-full">
         <Link to={to} className="block relative aspect-[4/5] overflow-hidden bg-[#EFE9DF]">
           <img
             src={img(first, 480)}
@@ -82,7 +82,7 @@ const ProductCard = ({ product }) => {
           {series && (
             <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500 mb-1.5 line-clamp-1">{series}</p>
           )}
-          <h3 className="font-sans text-stone-900 text-[15px] sm:text-base font-medium leading-snug line-clamp-2">
+          <h3 className="font-sans text-stone-900 text-[15px] sm:text-base font-medium leading-snug line-clamp-2 min-h-[2.75em]">
             <Link to={to} className="dhi-link">
               {product.title}
             </Link>

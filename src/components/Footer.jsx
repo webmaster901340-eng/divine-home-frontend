@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { API_BASE_URL } from '../utils/api';
 import { Link } from 'react-router-dom';
 import RFQModal from './RFQModal';
+import { SocialBadges } from './SocialIcons';
 
 const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -13,10 +14,11 @@ const Icon = ({ d, className = 'w-4 h-4' }) => (
 const PIN = 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z';
 const PHONE = 'M5 4h3l1.5 4-2 1.2a11 11 0 0 0 5.3 5.3L14 12.5l4 1.5v3a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z';
 const MAIL = 'M4 6h16v12H4zM4 7l8 6 8-6';
-const IG = 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm5.5-1.5h.01';
-const WA = 'M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12zM9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a5 5 0 0 1-2.3-2.3l.8-1-1-2z';
 
 const LINES = [
+  ['Serving Trays Wholesale', '/serving-trays'],
+  ['Leather Serving Trays', '/leather-trays'],
+  ['Delhi NCR Showroom', '/delhi-ncr'],
   ['Decorative Tray Sets', '/collections?category=Trays+%26+Serving+Platters'],
   ['Mango Wood Trays', '/collections?category=Artisan+Trays+%26+Platters'],
   ['Leatherette Organisers', '/collections?category=Organizers+%26+Holders'],
@@ -120,20 +122,7 @@ const Footer = () => {
               <p className="text-[13px] text-stone-400 mt-3 max-w-xs leading-relaxed">
                 Decorative trays, organisers and ceramics, designed in-house in Karol Bagh since 2015. Supplying dealers across India.
               </p>
-              <div className="flex gap-2.5 mt-4">
-                <a href="https://www.instagram.com/divinehomeindia" target="_blank" rel="noreferrer" aria-label="Instagram"
-                  className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-stone-200 hover:text-[#C5A059] hover:border-[#C5A059] transition-colors">
-                  <Icon d={IG} />
-                </a>
-                <a href="https://wa.me/918459495594" target="_blank" rel="noreferrer" aria-label="WhatsApp"
-                  className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-stone-200 hover:text-[#C5A059] hover:border-[#C5A059] transition-colors">
-                  <Icon d={WA} />
-                </a>
-                <a href="tel:+918459495594" aria-label="Call"
-                  className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-stone-200 hover:text-[#C5A059] hover:border-[#C5A059] transition-colors">
-                  <Icon d={PHONE} />
-                </a>
-              </div>
+              <SocialBadges className="mt-4" />
             </div>
 
             {/* Wholesale lines */}

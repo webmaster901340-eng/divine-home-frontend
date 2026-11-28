@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { PAGES, SITE, businessSchema, websiteSchema, faqSchema, productHead, productSchema, blogPostSchema } from '../src/seo/pages.js';
 import { POSTS, postPath } from '../src/blog/posts.js';
+import { LANDINGS, landingProducts, landingSchema } from '../src/seo/landing.js';
 import { img, srcSet } from '../src/utils/img.js';
 import { productPath } from '../src/utils/slug.js';
 
@@ -114,9 +115,29 @@ ${faq ? `<h2>Frequently asked questions</h2>${faq}` : ''}`;
 }
 console.log(`seo: ${POSTS.length} blog posts`);
 
+// Keyword landing pages (/serving-trays, /leather-trays, /delhi-ncr)
+for (const [path, page] of Object.entries(LANDINGS)) {
+  const list = landingProducts(page, products);
+  const faq = page.faq.map(([q, ans]) => `<h3>${esc(q)}</h3><p>${esc(ans)}</p>`).join('');
+  const guideLinks = page.guides.map((s) => POSTS.find((p) => p.slug === s)).filter(Boolean)
+    .map((p) => `<li><a href="${postPath(p)}">${esc(p.title)}</a></li>`).join('');
+  const body = `<p><a href="/">Home</a> / ${esc(page.eyebrow)}</p>
+<h1>${esc(page.h1)}</h1>
+<p>${esc(page.intro)}</p>
+<h2>The 2026–27 range</h2>
+<ul>${list.map((p) => `<li><a href="${productPath(p)}">${esc(p.title)}</a></li>`).join('')}</ul>
+${page.sections}
+<h2>Frequently asked questions</h2>${faq}
+<h2>Buying guides</h2><ul>${guideLinks}</ul>`;
+  writePage(path, { title: page.title, description: page.description, image: abs(page.image) },
+    [['landing-ld', [businessSchema(), ...landingSchema(path, page, list, SITE)]]], body);
+}
+console.log(`seo: ${Object.keys(LANDINGS).length} landing pages`);
+
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
   ...Object.keys(PAGES).map((p) => ({ loc: `${SITE}${p === '/' ? '/' : p}`, images: [] })),
+  ...Object.entries(LANDINGS).map(([p, l]) => ({ loc: `${SITE}${p}`, images: [abs(l.image)] })),
   ...POSTS.map((p) => ({ loc: `${SITE}${postPath(p)}`, images: [abs(p.cover)] })),
   ...products.map((p) => ({ loc: `${SITE}${productPath(p)}`, images: (p.images || []).map(abs) })),
 ];

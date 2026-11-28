@@ -206,7 +206,7 @@ const Home = () => {
               Premium Serving Tray Manufacturer &amp; Wholesaler in Delhi, Supplying All of India
             </h1>
             <p className="text-[15px] sm:text-base text-stone-600 max-w-2xl mx-auto mb-6 leading-relaxed">
-              We design, import and supply luxury serving trays, tray sets, mango wood, fine ceramics and gift sets to shops, distributors and corporate buyers across Delhi NCR and India. Quality first, since 2015, from our showroom in Karol Bagh, New Delhi.
+              We design, import and supply luxury <Link to="/serving-trays" className="dhi-link text-stone-900">serving trays and tray sets</Link>, mango wood, <Link to="/leather-trays" className="dhi-link text-stone-900">leatherette trays</Link>, fine ceramics and gift sets to shops, distributors and corporate buyers across <Link to="/delhi-ncr" className="dhi-link text-stone-900">Delhi NCR</Link> and India. Quality first, since 2015, from our showroom in Karol Bagh, New Delhi.
             </p>
             <Link to="/collections" className="inline-block text-sm font-semibold text-stone-900 mb-10 sm:mb-14 underline underline-offset-[6px] decoration-stone-400 hover:decoration-stone-900 transition-colors">
               View the full catalogue

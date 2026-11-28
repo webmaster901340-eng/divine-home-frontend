@@ -19,6 +19,7 @@ import Cart from './pages/Cart';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import NotFound from './pages/NotFound';
+import LandingPage from './pages/LandingPage';
 import { CartProvider } from './context/CartContext';
 
 // Protected Route Wrapper for Admin Security
@@ -44,6 +45,9 @@ function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/collections" element={<Collections />} />
+                <Route path="/serving-trays" element={<LandingPage />} />
+                <Route path="/leather-trays" element={<LandingPage />} />
+                <Route path="/delhi-ncr" element={<LandingPage />} />
                 <Route path="/product/:id" element={<ProductDetails />} />
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/wholesale" element={<WholesaleDealers />} />

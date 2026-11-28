@@ -4,7 +4,7 @@ import ProductCard from '../components/ProductCard';
 import ProductGallery from '../components/ProductGallery';
 import RFQModal from '../components/RFQModal';
 import { CartContext } from '../context/CartContext';
-import { cachedProducts, loadProducts } from '../utils/products';
+import { cachedProducts, loadProducts, loadSnapshot, isLiveList } from '../utils/products';
 import { productPath, productSlug } from '../utils/slug';
 import { applyHead, setJsonLd } from '../components/Seo';
 import { productHead, productSchema } from '../seo/pages';
@@ -58,6 +58,8 @@ const ProductDetail = () => {
   const [relatedProducts, setRelatedProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [addedToCart, setAddedToCart] = useState(false);
+  const [missing, setMissing] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   // Zoom Effect State for High-Res Image
   const [isZoomed, setIsZoomed] = useState(false);
@@ -68,11 +70,17 @@ const ProductDetail = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     // Use the cached list straight away (instant page), then refresh from the API with retries.
-    const show = (data) => {
+    // "final" = the live API answered. Only then may a missing product be treated as gone (noindex);
+    // a slow or failed API must never make Google think the page does not exist.
+    let shown = false;
+    const show = (data, final) => {
         const list = Array.isArray(data) ? data : [];
         // New links use the title slug; old links used the Mongo _id, so accept both.
         const found = list.find(p => productSlug(p) === id || String(p._id) === String(id)) || null;
+        if (!found && !final) return; // keep waiting for the live list
+        shown = shown || !!found;
         setProduct(found);
+        setMissing(!found && final);
         setSelectedImage(0);
         if (found) {
           const sameCategory = list.filter(p => p._id !== found._id && p.category === found.category);
@@ -81,14 +89,21 @@ const ProductDetail = () => {
         }
         setLoading(false);
     };
+    setMissing(false);
+    setLoadFailed(false);
     const cached = cachedProducts();
-    if (cached) show(cached); else setLoading(true);
+    if (cached) show(cached, false); else setLoading(true);
     let alive = true;
+    loadSnapshot().then((snap) => { if (alive && snap && !shown) show(snap, false); });
     loadProducts()
-      .then((data) => { if (alive) show(data); })
+      .then((data) => {
+        if (!alive) return;
+        show(data, isLiveList(data));
+        if (!shown && !isLiveList(data)) { setLoadFailed(true); setLoading(false); }
+      })
       .catch((err) => {
         console.error('Error fetching catalog:', err);
-        if (alive) setLoading(false);
+        if (alive && !shown) { setLoadFailed(true); setLoading(false); }
       });
     return () => { alive = false; };
   }, [id]);
@@ -104,6 +119,17 @@ const ProductDetail = () => {
     return (
       <div className="min-h-screen bg-[#FDFBF7] flex items-center justify-center">
         <p className="font-serif text-stone-500 text-lg animate-pulse">Loading product details...</p>
+      </div>
+    );
+  }
+
+  if (!product && !missing) {
+    return (
+      <div className="min-h-screen bg-[#FDFBF7] flex flex-col items-center justify-center gap-4 px-4 text-center">
+        <p className="font-serif text-xl text-stone-900">{loadFailed ? 'The catalogue is taking longer than usual to load.' : 'Loading product details...'}</p>
+        {loadFailed && (
+          <button type="button" onClick={() => window.location.reload()} className="bg-stone-900 text-white text-xs uppercase tracking-widest font-semibold px-6 py-3 cursor-pointer">Try again</button>
+        )}
       </div>
     );
   }

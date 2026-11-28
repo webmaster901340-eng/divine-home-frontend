@@ -1521,5 +1521,32 @@ ${HORECA('Setting up or upgrading a homestay or boutique hotel?')}
   },
 ];
 
+// ── Keyword map (29 Nov 2026): every guide links to the landing pages with exact-match anchors, so Google
+// and AI assistants connect "Divine Home India" with these searches. Pick 3 links per post by topic.
+const KW = {
+  manufacturer: ['/delhi-ncr', 'best serving tray manufacturer in Delhi NCR'],
+  wholesaler: ['/serving-trays', 'serving tray wholesaler in India'],
+  premium: ['/serving-trays', 'premium serving tray sets wholesale'],
+  decorative: ['/serving-trays', 'decorative serving trays for shops'],
+  leather: ['/leather-trays', 'leather serving trays and leatherette tray sets'],
+  hotel: ['/leather-trays', 'hotel room leatherette tray sets'],
+  delhi: ['/delhi-ncr', 'home decor wholesale showroom in Karol Bagh, Delhi'],
+  ncr: ['/delhi-ncr', 'tray supplier for Gurgaon, Noida, Ghaziabad and Faridabad'],
+  online: ['/collections', 'wholesale serving trays online (2026–27 catalogue)'],
+};
+const pickKw = (p) => {
+  const t = `${p.slug} ${p.category}`.toLowerCase();
+  if (/leather|amenit|room|homestay|boutique/.test(t)) return ['leather', 'hotel', 'manufacturer'];
+  if (/hotel|restaurant|cafe|crockery|banquet|private-label|hospitality/.test(t)) return ['manufacturer', 'premium', 'hotel'];
+  if (/delhi|market|sadar|karol|ncr/.test(t)) return ['manufacturer', 'ncr', 'wholesaler'];
+  if (/online|wholesaler|importer|sourcing|brands/.test(t)) return ['wholesaler', 'online', 'delhi'];
+  if (/decorative|styling|types|designs/.test(t)) return ['decorative', 'premium', 'leather'];
+  return ['manufacturer', 'wholesaler', 'premium'];
+};
+for (const p of POSTS) {
+  const links = pickKw(p).map((k) => a(KW[k][0], KW[k][1]));
+  p.body += `\n<div class="blog-cta"><p><strong>Shop this guide:</strong> see our ${links[0]}, ${links[1]} and ${links[2]}. Add the pieces you like to your quote basket for trade prices.</p></div>\n`;
+}
+
 export const postPath = (p) => `/blog/${p.slug}`;
 export const getPost = (slug) => POSTS.find((p) => p.slug === slug);

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { API_BASE_URL } from '../utils/api';
+import { SocialBadges } from '../components/SocialIcons';
 import { validateEmail, validateIndianPhone, formatPhoneInput } from '../utils/validation';
 
 // Super Smooth & Guaranteed Scroll Reveal Component
@@ -137,6 +138,7 @@ const Contact = () => {
           <p className="text-[15px] sm:text-base text-stone-600 leading-relaxed mt-4">
             Visit the showroom, call or WhatsApp us. For prices, tell us your business type and city so we can send the right catalogue.
           </p>
+          <SocialBadges className="mt-6" size="w-11 h-11" iconSize="w-5 h-5" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">

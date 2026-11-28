@@ -10,6 +10,9 @@ import { API_BASE_URL } from './api';
 const KEY = 'dhi_products_v2';
 let memory = null;
 let inflight = null;
+let liveData = null;
+// true only when this exact list came from the live API (not cache or the build snapshot)
+export const isLiveList = (list) => !!list && list === liveData;
 
 export function cachedProducts() {
   if (memory) return memory;
@@ -37,6 +40,18 @@ async function getJson(url, ms) {
   }
 }
 
+// Same-origin snapshot written at build time: arrives in milliseconds from the CDN, so first-time visitors
+// and Googlebot see real products immediately even while the API on Render is waking up.
+let snapshotPromise = null;
+export function loadSnapshot() {
+  if (!snapshotPromise) {
+    snapshotPromise = getJson('/catalogue.json', 10000)
+      .then((d) => (Array.isArray(d) && d.length ? d : null))
+      .catch(() => null);
+  }
+  return snapshotPromise;
+}
+
 export function loadProducts() {
   if (inflight) return inflight;
   inflight = (async () => {
@@ -46,6 +61,7 @@ export function loadProducts() {
         const data = await getJson(`${API_BASE_URL}/api/products`, 20000 + i * 10000);
         if (Array.isArray(data) && data.length) {
           memory = data;
+          liveData = data;
           try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: data })); } catch { /* quota */ }
           return data;
         }
@@ -56,13 +72,11 @@ export function loadProducts() {
       }
     }
     if (memory) return memory;
-    try {
-      const snap = await getJson('/catalogue.json', 15000);
-      if (Array.isArray(snap) && snap.length) {
-        memory = snap;
-        return snap;
-      }
-    } catch { /* no snapshot */ }
+    const snap = await loadSnapshot();
+    if (snap) {
+      memory = snap;
+      return snap;
+    }
     throw lastErr || new Error('products unavailable');
   })().finally(() => { inflight = null; });
   return inflight;
@@ -75,7 +89,14 @@ export function useProducts() {
 
   useEffect(() => {
     let alive = true;
+    let gotLive = false;
+    if (!cachedProducts()) {
+      loadSnapshot().then((snap) => {
+        if (alive && snap && !gotLive) { setProducts(snap); setLoading(false); }
+      });
+    }
     loadProducts()
+      .then((d) => { gotLive = true; return d; })
       .then((d) => { if (alive) { setProducts(d); setError(null); setLoading(false); } })
       .catch((e) => { if (alive) { setError(e); setLoading(false); } });
     return () => { alive = false; };
