@@ -48,6 +48,10 @@ function App() {
                 <Route path="/serving-trays" element={<LandingPage />} />
                 <Route path="/leather-trays" element={<LandingPage />} />
                 <Route path="/delhi-ncr" element={<LandingPage />} />
+                <Route path="/corporate-gift-trays" element={<LandingPage />} />
+                <Route path="/hotel-restaurant-serveware" element={<LandingPage />} />
+                <Route path="/home-decor-wholesaler" element={<LandingPage />} />
+                <Route path="/crockery-wholesale" element={<LandingPage />} />
                 <Route path="/product/:id" element={<ProductDetails />} />
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/wholesale" element={<WholesaleDealers />} />

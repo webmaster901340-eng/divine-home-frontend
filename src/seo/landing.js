@@ -121,6 +121,165 @@ export const LANDINGS = {
     ],
     guides: ['serving-tray-manufacturer-delhi-ncr', 'home-decor-wholesale-market-delhi-karol-bagh-sadar-bazar', 'tray-wholesaler-india', 'hotel-restaurant-serveware-supplier-delhi'],
   },
+
+  '/corporate-gift-trays': {
+    title: 'Corporate Gift Trays & Gift Sets in Bulk | Custom Logo | Divine Home India',
+    description: 'Premium serving tray sets, crockery, dry fruit and snack sets and leatherette desk sets for corporate gifting in bulk, with custom logo branding. Delhi NCR and pan-India delivery.',
+    h1: 'Corporate Gift Trays & Premium Gift Sets in Bulk',
+    eyebrow: 'Corporate gifting · custom branding',
+    image: '/images/dhi/gift-hamper.jpg',
+    intro: 'Premium tray sets, crockery, dry fruit and snack sets and leatherette desk organisers that people actually keep and use. Supplied in bulk to companies, gifting agencies and event planners for Diwali, New Year, client and employee gifts, with custom logo branding on bulk orders. Designed in Karol Bagh, New Delhi since 2015.',
+    filter: { categories: ['Trays & Serving Platters', 'Tableware & Dining', 'Organizers & Holders'] },
+    keywords: ['corporate gift trays', 'corporate gifting trays Delhi', 'corporate gift sets bulk', 'Diwali corporate gifts', 'premium corporate gifts India', 'custom logo serving tray', 'employee gifts bulk', 'client gifts Delhi NCR', 'dry fruit tray corporate gift', 'corporate gifting supplier Delhi'],
+    sections: `
+<h2>Why companies choose tray sets for gifting</h2>
+<ul>
+<li><strong>Used every day:</strong> a serving tray set or desk organiser stays on display at home or in the office, so your brand is seen for years, not days.</li>
+<li><strong>Premium without being flashy:</strong> hammered gold rims, sharp prints and leatherette finishes that look right for senior clients.</li>
+<li><strong>Works for every budget band:</strong> single trays, two-piece sets, full collections with candy boxes and coasters, or ${a('/collections?category=Tableware%20%26%20Dining', 'dry fruit and snack sets')}.</li>
+<li><strong>Your logo, done neatly:</strong> custom branding on the product or packaging for bulk orders.</li>
+<li><strong>Gift-ready packing</strong> and dispatch to multiple addresses on request.</li>
+</ul>
+<h2>Popular corporate gift choices</h2>
+<table>
+<tr><th>Gift</th><th>Best for</th></tr>
+<tr><td>${a('/serving-trays', 'Premium serving tray sets')}</td><td>Diwali and New Year gifts for clients and partners</td></tr>
+<tr><td>${a('/leather-trays', 'Leatherette desk and tissue sets')}</td><td>Employee gifts, office and onboarding kits</td></tr>
+<tr><td>Dry fruit and candy sets with tray</td><td>Festive gifting, weddings and events</td></tr>
+<tr><td>${a('/crockery-wholesale', 'Matching crockery collections')}</td><td>Senior clients and premium hampers</td></tr>
+</table>
+<h2>How corporate orders work</h2>
+<ol>
+<li>Add the designs you like to your quote basket, or WhatsApp us your budget per gift and quantity.</li>
+<li>We share options, trade prices, branding mock-ups and timelines.</li>
+<li>Approve a sample, then we produce, pack and dispatch.</li>
+<li>Delivery across Delhi NCR, or by transport and courier across India.</li>
+</ol>
+<p><strong>Plan festive orders early.</strong> Diwali and New Year stock and branding slots fill up fast, so start four to six weeks ahead. Read our guide to ${a('/blog/corporate-gifting-trays-delhi', 'corporate gifting trays in Delhi')} and ${a('/blog/christmas-new-year-gift-items-wholesale', 'Christmas and New Year gift items wholesale')}.</p>`,
+    faq: [
+      ['What are good premium corporate gifts in India?', 'Gifts people use every day work best: serving tray sets, crockery, dry fruit sets and leatherette desk organisers. They look premium, last for years and keep your brand in view.'],
+      ['Can you add our company logo to the gifts?', 'Yes. We offer custom logo branding on the product or packaging for bulk corporate orders. Share your logo and quantity for a mock-up.'],
+      ['How early should we order Diwali corporate gifts?', 'Four to six weeks before the dispatch date is safest, especially if you need custom branding or delivery to multiple addresses.'],
+      ['Do you deliver corporate gifts outside Delhi?', 'Yes. We deliver across Delhi NCR and dispatch by transport or courier to the rest of India.'],
+      ['Can we see samples first?', 'Yes. Visit our Karol Bagh showroom in New Delhi or ask for a sample before confirming a bulk order.'],
+    ],
+    guides: ['corporate-gifting-trays-delhi', 'christmas-new-year-gift-items-wholesale', 'dry-fruit-tray-set-wholesale', 'custom-branded-trays-private-label'],
+  },
+
+  '/hotel-restaurant-serveware': {
+    title: 'Hotel & Restaurant Serveware Supplier | Trays, Crockery, Room Sets | Divine Home',
+    description: 'Serveware for hotels, restaurants, cafés, banquets and homestays: serving trays, platters, crockery and leatherette room amenity sets, supplied in bulk from New Delhi across India.',
+    h1: 'Hotel & Restaurant Serveware Supplier: Trays, Crockery and Room Amenity Sets',
+    eyebrow: 'HoReCa supply · hotels, cafés, banquets',
+    image: '/images/hero/revolving-snack-set-gold.jpg',
+    intro: 'Serving trays, platters, crockery, snack sets and leatherette room amenity sets for hotels, restaurants, cafés, banquets, caterers and homestays. One supplier for front-of-house and in-room pieces, in matching designs, with reorders that match next season. Supplied in bulk from Karol Bagh, New Delhi since 2015.',
+    filter: { categories: ['Trays & Serving Platters', 'Crockery', 'Tableware & Dining', 'Organizers & Holders'] },
+    keywords: ['hotel serveware supplier', 'restaurant serveware India', 'hotel amenities trays', 'hotel room tray set', 'banquet serving trays', 'cafe serving platters', 'horeca supplier Delhi', 'hotel crockery supplier Delhi', 'catering serveware wholesale', 'homestay supplies'],
+    sections: `
+<h2>What we supply to hotels and restaurants</h2>
+<table>
+<tr><th>Area</th><th>Products</th></tr>
+<tr><td>Hotel rooms and suites</td><td>${a('/leather-trays', 'Leatherette tray, tissue box and organiser sets')}, welcome trays</td></tr>
+<tr><td>Restaurants and cafés</td><td>Serving trays and platters, snack and dessert sets</td></tr>
+<tr><td>Banquets and catering</td><td>Display trays, revolving snack sets, dry fruit and candy sets</td></tr>
+<tr><td>Lobby and reception</td><td>Decorative trays, ${a('/crockery-wholesale', 'tea and coffee crockery')}</td></tr>
+</table>
+<h2>Why hospitality buyers work with us</h2>
+<ul>
+<li><strong>Matching designs</strong> across trays, crockery and room sets, so every touchpoint looks consistent.</li>
+<li><strong>Reorders that match</strong> the same design and colour when you replace breakages or open a new property.</li>
+<li><strong>Easy-care finishes:</strong> wipe-clean leatherette and sealed printed trays.</li>
+<li><strong>Logo options</strong> on bulk room amenity orders.</li>
+<li><strong>Pan-India dispatch</strong> from New Delhi.</li>
+</ul>
+<h2>How to order</h2>
+<ol>
+<li>Add products to your quote basket, or WhatsApp us your property type, room count and list.</li>
+<li>We reply with trade prices, stock and freight to your city.</li>
+<li>Visit the Karol Bagh showroom or get samples before a full order.</li>
+</ol>
+<p>Read more: ${a('/blog/hotel-restaurant-serveware-supplier-delhi', 'how to choose a hotel and restaurant serveware supplier in Delhi')}, ${a('/blog/hotel-room-amenities-trays-leatherette', 'hotel room amenity trays')} and ${a('/blog/boutique-hotel-homestay-supplies', 'boutique hotel and homestay supplies')}.</p>`,
+    faq: [
+      ['Do you supply serveware to hotels and restaurants?', 'Yes. We supply serving trays, platters, crockery, snack sets and leatherette room amenity sets to hotels, restaurants, cafés, banquets, caterers and homestays across India.'],
+      ['Can you supply matching room amenity sets for a whole hotel?', 'Yes. Leatherette tray, tissue box and organiser sets are available in several colours, with logo options on bulk orders and matching reorders later.'],
+      ['Do you deliver outside Delhi NCR?', 'Yes, by transport or courier from New Delhi to any city in India. Freight is quoted per city and carton weight.'],
+      ['How do I get hotel trade prices?', 'Add products to the quote basket on this website or WhatsApp +91 84594 95594 with your list and quantities.'],
+    ],
+    guides: ['hotel-restaurant-serveware-supplier-delhi', 'hotel-room-amenities-trays-leatherette', 'boutique-hotel-homestay-supplies', 'cafe-serveware-trays-platters'],
+  },
+
+  '/home-decor-wholesaler': {
+    title: 'Home Decor Wholesaler in India | Premium Trays, Crockery & Gift Sets for Retailers',
+    description: 'Premium home decor wholesale for gift shops, home stores and distributors: serving tray sets, crockery, leatherette organisers and gift sets in our own designs. 250+ dealers since 2015.',
+    h1: 'Premium Home Decor Wholesaler for Retailers and Distributors',
+    eyebrow: 'Home decor wholesale · since 2015',
+    image: '/images/dhi/printed-tray-set.jpg',
+    intro: 'Divine Home India designs and supplies premium home decor to gift shops, home stores, lifestyle boutiques and distributors across India: serving tray sets, crockery, leatherette organisers, snack and dry fruit sets and festive gift sets. Our own designs, complete matching collections and reorders that match, from Karol Bagh, New Delhi. 250+ dealers and 50+ distributors work with us.',
+    filter: { bestsellers: true },
+    keywords: ['home decor wholesaler', 'home decor wholesale supplier India', 'home decor products for retailers', 'home decor distributor', 'premium home decor wholesale', 'gift shop wholesale supplier', 'home decor dealer', 'home decor wholesale Delhi', 'home decor importer India'],
+    sections: `
+<h2>What we supply to retailers</h2>
+<ul>
+<li>${a('/serving-trays', 'Premium serving tray sets')} in Ellite, Premium, Glass Foil and mango wood collections</li>
+<li>${a('/crockery-wholesale', 'Crockery')} in designs that match the trays</li>
+<li>${a('/leather-trays', 'Leatherette tray, desk and tissue organiser sets')}</li>
+<li>Snack, candy and dry fruit sets for festive and wedding gifting</li>
+<li>${a('/corporate-gift-trays', 'Corporate gift sets')} with custom branding</li>
+</ul>
+<h2>Why dealers stock Divine Home</h2>
+<ul>
+<li><strong>Designs that are not on every shelf:</strong> created in-house, so you are not competing on price with the shop next door.</li>
+<li><strong>Collections, not single pieces:</strong> one customer buys the tray, the candy box and the coasters.</li>
+<li><strong>Premium finish and packing</strong> that holds up in transport and on display.</li>
+<li><strong>Matching reorders</strong> season after season.</li>
+<li><strong>Support for your shop:</strong> product photos for your WhatsApp and Instagram, and display ideas.</li>
+</ul>
+<h2>Become a dealer</h2>
+<ol>
+<li>Browse the range below and add designs to your quote basket.</li>
+<li>Send one request; we reply on WhatsApp with trade prices and stock.</li>
+<li>Visit the Karol Bagh showroom or order remotely; we dispatch across India.</li>
+</ol>
+<p>See ${a('/wholesale', 'dealer and distributor terms')}, or read ${a('/blog/tray-wholesaler-india', 'how to choose a tray wholesaler in India')} and ${a('/blog/home-decor-importer-china-india', 'buying from an importer vs direct')}.</p>`,
+    faq: [
+      ['Who is a good home decor wholesaler in India?', 'Look for a supplier with its own designs, complete matching collections, a showroom you can visit and reliable reorders. Divine Home India in Karol Bagh, New Delhi has supplied 250+ dealers since 2015.'],
+      ['Do you sell to small shops?', 'Yes. We work with gift shops, home stores and boutiques as well as distributors. Send your list through the quote basket and we will share trade terms.'],
+      ['Can I become a Divine Home India dealer?', 'Yes. Send a quote request or WhatsApp +91 84594 95594 with your shop name and city, and our team will share dealer terms.'],
+      ['Do you ship home decor wholesale across India?', 'Yes, by transport or courier from New Delhi. Freight depends on city and carton weight.'],
+    ],
+    guides: ['tray-wholesaler-india', 'home-decor-wholesale-market-delhi-karol-bagh-sadar-bazar', 'home-decor-importer-china-india', 'best-premium-serveware-brands-india'],
+  },
+
+  '/crockery-wholesale': {
+    title: 'Premium Crockery Wholesale in Delhi | Ceramic Crockery Sets for Retailers',
+    description: 'Premium ceramic crockery collections wholesale from Delhi: designs that match our serving trays, plus mug, snack and candy sets. For gift shops, home stores, hotels and corporate gifting.',
+    h1: 'Premium Crockery Wholesale: Ceramic Crockery Sets That Match Our Trays',
+    eyebrow: 'Ceramic crockery · wholesale',
+    image: '/images/hero/elegant-vector-crockery-set.jpg',
+    intro: 'Ceramic crockery collections in the same prints as our best-selling serving trays, Elegant Vector, Lotus Glow, Peachy Bloom and Peacock Grace, plus mug, snack bowl and candy sets. Built for gift shops, home stores, hotels and corporate gifting that want a coordinated look. Supplied wholesale from Karol Bagh, New Delhi.',
+    filter: { categories: ['Crockery', 'Tableware & Dining'] },
+    keywords: ['crockery wholesale Delhi', 'premium crockery wholesale', 'ceramic crockery sets wholesale', 'crockery supplier for shops', 'crockery wholesaler India', 'designer crockery sets', 'crockery for gifting bulk', 'hotel crockery wholesale'],
+    sections: `
+<h2>Crockery that sells with the tray</h2>
+<p>Most crockery is sold on its own. Ours is designed to sit with a matching ${a('/serving-trays', 'serving tray set')}, so a customer who loves a print buys the tray, the cups and the candy box together. That lifts your average bill without discounting.</p>
+<h2>Collections</h2>
+<ul>
+<li>${a('/product/elegant-vector-crockery-collection-design-9001', 'Elegant Vector')} and ${a('/product/elegant-vector-gold-crockery-collection-design-9005', 'Elegant Vector Gold')}</li>
+<li>${a('/product/lotus-glow-crockery-collection-design-9002', 'Lotus Glow')}</li>
+<li>${a('/product/peachy-bloom-crockery-collection-design-9003', 'Peachy Bloom')}</li>
+<li>${a('/product/peacock-grace-crockery-collection-design-9004', 'Peacock Grace')}</li>
+<li>Ribbed ceramic mug sets, ceramic snack bowl sets and candy sets with tray</li>
+</ul>
+<h2>Who buys our crockery</h2>
+<p>Gift and home stores, ${a('/hotel-restaurant-serveware', 'hotels, cafés and restaurants')}, and companies building ${a('/corporate-gift-trays', 'premium corporate gift hampers')}. Read ${a('/blog/best-crockery-for-restaurants-cafes-india', 'the best crockery for restaurants and cafés in India')}.</p>`,
+    faq: [
+      ['Where can I buy premium crockery wholesale in Delhi?', 'Divine Home India supplies ceramic crockery collections wholesale from its Karol Bagh, New Delhi showroom, with delivery across Delhi NCR and India.'],
+      ['Does your crockery match your serving trays?', 'Yes. Our crockery collections use the same prints as our tray sets, so shops can sell coordinated sets.'],
+      ['Do you supply crockery to hotels and restaurants?', 'Yes. We supply crockery, snack sets and serving trays to hotels, cafés, restaurants and caterers.'],
+      ['How do I get crockery trade prices?', 'Add products to the quote basket or WhatsApp +91 84594 95594 with designs and quantities.'],
+    ],
+    guides: ['best-crockery-for-restaurants-cafes-india', 'best-premium-serveware-brands-india', 'cafe-serveware-trays-platters', 'banquet-wedding-catering-serveware'],
+  },
 };
 
 const norm = (s) => String(s || '').toLowerCase();

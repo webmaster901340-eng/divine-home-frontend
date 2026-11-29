@@ -1519,6 +1519,165 @@ ${HORECA('Setting up or upgrading a homestay or boutique hotel?')}
       ['Where can homestay owners buy premium trays and tea sets?', 'Divine Home India in Karol Bagh, New Delhi supplies premium trays, leatherette room sets and tea sets to homestays and boutique hotels across India.'],
     ],
   },
+
+  // ── 30 Nov 2026: wedding season + new-retailer intent
+  {
+    slug: 'wedding-return-gifts-wholesale-trays',
+    title: 'Wedding Return Gifts Wholesale: Premium Tray, Dry Fruit and Candy Sets (2026–27)',
+    metaTitle: 'Wedding Return Gifts Wholesale: Premium Tray & Dry Fruit Sets',
+    updated: '2026-11-30',
+    description: 'Premium wedding return gift ideas to buy in bulk: serving tray sets, dry fruit and candy sets, crockery and leatherette sets. How shops, planners and families order wholesale.',
+    date: '2026-11-30',
+    cover: '/images/hero/lotus-glow-tray-set-festive.jpg',
+    coverAlt: 'Lotus Glow serving tray set styled for a festive wedding table by Divine Home India',
+    category: 'Gifting',
+    excerpt: 'Return gifts that guests keep: tray sets, dry fruit and candy sets that look premium in a photo and on a shelf, and how to order them in bulk for the wedding season.',
+    keywords: ['wedding return gifts wholesale', 'return gifts for wedding in bulk', 'premium return gifts India', 'dry fruit tray return gift', 'wedding gift items wholesale Delhi', 'shagun tray wholesale'],
+    body: `
+${answer('The return gifts guests actually keep are useful and good-looking: small serving tray sets, dry fruit or candy sets with a tray, crockery pieces and leatherette organisers. Buy them in bulk directly from a design-led wholesaler so every gift matches, the finish is premium and you can reorder if numbers grow. Divine Home India in Karol Bagh, New Delhi supplies wedding planners, gift shops and families across India.')}
+<p>Indian weddings run from November to February and again in April and May. Return gifts are one of the few things every family buys in quantity, and one of the first things guests judge. A cheap plastic box gets left at the venue. A tray set or a dry fruit set goes home and stays on the table.</p>
+
+<h2>Return gift ideas that feel premium</h2>
+<table>
+<tr><th>Gift</th><th>Why it works</th></tr>
+<tr><td>${a(P.dryFruitJar, 'Dry fruit jar set with tray')}</td><td>Fill with dry fruits for a ready shagun-style gift</td></tr>
+<tr><td>${a(P.candy, 'Ceramic candy set in a gift box')}</td><td>Arrives gift-ready, no extra packing</td></tr>
+<tr><td>Two-piece ${a('/serving-trays', 'printed serving tray sets')}</td><td>Used daily, so your family is remembered</td></tr>
+<tr><td>${a(P.snackBowl, 'Ceramic snack bowl set with gold stand')}</td><td>Looks rich on a festive table</td></tr>
+<tr><td>${a(P.mugs, 'Ribbed ceramic mug sets')}</td><td>A simple, modern gift for younger guests</td></tr>
+</table>
+${fig('/images/hero/revolving-snack-set-gold.jpg', 'Gold revolving snack set by Divine Home India', 'Snack and dry fruit sets are the most requested wedding return gifts.')}
+
+<h2>How much to budget per gift</h2>
+<p>Families usually set one band for close relatives and another for all guests. Choose one design across both bands, for example a full tray collection for close family and a single matching tray or candy set for everyone else. It looks planned, and it is easier to order.</p>
+
+<h2>How to order return gifts in bulk</h2>
+<ol>
+<li>Shortlist two or three designs and add them to the ${a('/cart', 'quote basket')}.</li>
+<li>Tell us your guest count, gift band and delivery date on WhatsApp.</li>
+<li>We confirm stock, trade prices and packing, and hold the quantity for you.</li>
+<li>Collect from the Karol Bagh showroom or get delivery across Delhi NCR and India.</li>
+</ol>
+<p>Order four to six weeks before the wedding. Popular designs sell out in peak season.</p>
+
+<h2>For gift shops and wedding planners</h2>
+<p>If you sell return gifts, stock matching sets in two or three designs and show them as a family: tray, candy box and dry fruit set together. Planners can offer the same design to several families with different fillings. See our ${a('/corporate-gift-trays', 'bulk gift sets with custom branding')} and the ${a('/blog/dry-fruit-tray-set-wholesale', 'dry fruit tray set buying guide')}.</p>
+${cta('Planning wedding return gifts or stocking for the season?')}
+`,
+    faq: [
+      ['What are good wedding return gifts in India?', 'Useful, premium pieces such as small serving tray sets, dry fruit or candy sets with a tray, ceramic snack sets, mug sets and leatherette organisers. Guests keep and use them.'],
+      ['Where can I buy wedding return gifts wholesale in Delhi?', 'Divine Home India in Karol Bagh, New Delhi supplies tray, dry fruit, candy and crockery sets in bulk for weddings, with delivery across Delhi NCR and India.'],
+      ['How early should I order return gifts?', 'Four to six weeks before the wedding, earlier for very large numbers or peak dates.'],
+      ['Can return gifts be personalised?', 'Bulk orders can carry a custom card or branding on packaging. Ask on WhatsApp with your quantity and date.'],
+    ],
+  },
+
+  {
+    slug: 'best-selling-products-for-gift-shop-india',
+    title: 'Best-Selling Products for a Gift Shop in India: What to Stock in 2026–27',
+    metaTitle: 'Best-Selling Gift Shop Products in India: What to Stock (2026–27)',
+    updated: '2026-11-30',
+    description: 'What sells in Indian gift and home decor shops in 2026–27: serving tray sets, crockery, dry fruit and candy sets, organisers and festive gifts, with a starter stock plan for retailers.',
+    date: '2026-11-30',
+    cover: '/images/dhi/showroom-tray-shelves.jpg',
+    coverAlt: 'Shelves of serving tray sets in the Divine Home India showroom in Karol Bagh',
+    category: 'Retail guide',
+    excerpt: 'The categories that keep a gift shop busy all year, how to mix them, and how to keep your shelf different from the shop next door.',
+    keywords: ['best selling products for gift shop', 'gift shop items list India', 'what to sell in a gift shop', 'gift shop wholesale supplier', 'home decor items that sell', 'gift items wholesale'],
+    body: `
+${answer('The products that sell best in Indian gift shops are useful gifts with a premium look: serving tray sets, crockery and mug sets, dry fruit and candy sets, leatherette organisers and festive sets. Stock them as matching collections, keep two or three designs per category, and buy from a design-led wholesaler so your shelf looks different from the next shop.')}
+<p>A gift shop lives on two kinds of buyer: the person with an occasion today, and the person browsing for their own home. The products below serve both, which is why they move all year rather than only at Diwali.</p>
+
+<h2>Seven categories that sell all year</h2>
+<ol>
+<li><strong>${a('/serving-trays', 'Serving tray sets')}</strong>: the hero gift for housewarmings, weddings and festivals.</li>
+<li><strong>${a('/crockery-wholesale', 'Crockery and mug sets')}</strong>: easy add-ons at the counter.</li>
+<li><strong>Dry fruit and candy sets</strong>: peak demand from Diwali to the end of wedding season.</li>
+<li><strong>${a('/leather-trays', 'Leatherette organisers')}</strong>: desk, tissue and vanity sets for offices and younger buyers.</li>
+<li><strong>Snack and serving sets</strong>: popular with families who entertain.</li>
+<li><strong>Corporate gift sets</strong>: bulk orders from local businesses in October to January.</li>
+<li><strong>Small add-ons</strong>: coasters, napkin holders and ${a(P.mirrors, 'compact mirrors')} that lift the bill.</li>
+</ol>
+
+<h2>A starter stock plan</h2>
+<table>
+<tr><th>Share of shelf</th><th>What</th></tr>
+<tr><td>About 40%</td><td>Tray sets in three designs (one gold geometric, one floral, one statement)</td></tr>
+<tr><td>About 20%</td><td>Crockery and mug sets that match the trays</td></tr>
+<tr><td>About 20%</td><td>Dry fruit, candy and snack sets</td></tr>
+<tr><td>About 10%</td><td>Leatherette organisers</td></tr>
+<tr><td>About 10%</td><td>Small add-ons at the counter</td></tr>
+</table>
+${fig('/images/hero/elegant-vector-gold-tray-set.jpg', 'Elegant Vector gold tray collection by Divine Home India', 'Show one design as a full family: tray, candy box and coasters together.')}
+
+<h2>How to keep your shelf different</h2>
+<ul>
+<li>Buy from a brand with its own prints, not from the same market stall as everyone else.</li>
+<li>Display by design, not by product type, so customers buy the set.</li>
+<li>Photograph your shelf for WhatsApp status and Instagram every week.</li>
+<li>Reorder bestsellers before festivals, not during them.</li>
+</ul>
+<p>Read ${a('/blog/tray-wholesaler-india', 'how to choose a tray wholesaler in India')} and see our ${a('/home-decor-wholesaler', 'home decor wholesale range for retailers')}.</p>
+${cta('Opening or restocking a gift shop?')}
+`,
+    faq: [
+      ['What sells best in a gift shop in India?', 'Serving tray sets, crockery and mug sets, dry fruit and candy sets, leatherette organisers and festive gift sets sell all year because they work as gifts and for home use.'],
+      ['Where do gift shops buy stock wholesale?', 'From wholesale markets, B2B portals or directly from design-led brands. Buying direct from a brand like Divine Home India gives you designs that are not on every shelf and matching reorders.'],
+      ['How many designs should a small gift shop stock?', 'Two or three designs per category, shown as complete matching sets, is enough to start and keeps cash free for reorders.'],
+    ],
+  },
+
+  {
+    slug: 'start-home-decor-business-india',
+    title: 'How to Start a Home Decor Business in India (2026–27): Products, Suppliers and Margins',
+    metaTitle: 'How to Start a Home Decor Business in India (2026–27 Guide)',
+    updated: '2026-11-30',
+    description: 'A practical guide to starting a home decor shop or online business in India: what to sell, how to find a wholesale supplier, starting stock, display and selling on WhatsApp and Instagram.',
+    date: '2026-11-30',
+    cover: '/images/dhi/printed-tray-set.jpg',
+    coverAlt: 'Printed serving tray set from Divine Home India arranged for a product photo',
+    category: 'Retail guide',
+    excerpt: 'What to sell first, where to buy it, how much stock to start with and how to sell on WhatsApp and Instagram from day one.',
+    keywords: ['start home decor business India', 'home decor business ideas', 'home decor supplier for new shop', 'home decor wholesale supplier for resellers', 'how to start a gift shop in India', 'home decor reseller'],
+    body: `
+${answer('To start a home decor business in India, pick a narrow range (serving trays, crockery and gift sets are a strong start), buy from a design-led wholesaler that lets you mix designs in small first orders, sell through a shop, WhatsApp and Instagram together, and reorder your bestsellers before every festival.')}
+
+<h2>1. Choose what to sell</h2>
+<p>Start narrow. Serving tray sets, crockery and gift sets are a good base because they are gifts and home products at the same time, they photograph well, and they ship safely when packed right. Add organisers and seasonal items once you know your buyers.</p>
+
+<h2>2. Find the right wholesale supplier</h2>
+<ul>
+<li>Own designs, so you are not selling what every other reseller sells.</li>
+<li>Mixed first orders, so you can test several designs.</li>
+<li>Product photos and videos you can use to sell online.</li>
+<li>Clear trade prices, freight and reorder times in writing.</li>
+<li>A showroom you can visit, such as ours in ${a('/delhi-ncr', 'Karol Bagh, New Delhi')}.</li>
+</ul>
+<p>Compare options in ${a('/blog/home-decor-wholesale-market-delhi-karol-bagh-sadar-bazar', 'Karol Bagh vs Sadar Bazar')} and ${a('/blog/home-decor-importer-china-india', 'buying from an importer vs direct')}.</p>
+
+<h2>3. Plan your first stock</h2>
+<p>Begin with three tray designs, matching crockery or candy boxes, and one festive line. Keep part of your budget free to reorder what sells in the first month.</p>
+
+<h2>4. Sell in more than one place</h2>
+<ul>
+<li><strong>WhatsApp:</strong> a catalogue and weekly status updates to your contacts.</li>
+<li><strong>Instagram:</strong> short videos of sets being unboxed and styled.</li>
+<li><strong>Your shop or pop-ups:</strong> display by design so people buy the set.</li>
+<li><strong>Corporate orders:</strong> local businesses buy gifts from October to January.</li>
+</ul>
+${fig('/images/hero/elegant-vector-tray-set-lifestyle.jpg', 'Elegant Vector tray set styled in a living room', 'Lifestyle photos sell more than plain product shots.')}
+
+<h2>5. Grow with the seasons</h2>
+<p>Diwali, the wedding season, New Year and Rakhi are your big months. Order four to six weeks ahead and push corporate and wedding bulk orders in those windows.</p>
+<p>Ready to source? See our ${a('/home-decor-wholesaler', 'home decor wholesale range')} and ${a('/wholesale', 'dealer terms')}.</p>
+${cta('Starting a home decor business and need a supplier?')}
+`,
+    faq: [
+      ['Is home decor a good business in India?', 'Yes. Demand is steady through the year because home decor sells as both gifts and home products, with peaks at Diwali, weddings and New Year.'],
+      ['What home decor products should a new business start with?', 'Serving tray sets, matching crockery, candy and dry fruit sets and a small festive line. They are giftable, photograph well and ship safely.'],
+      ['Where can a new reseller buy home decor wholesale?', 'From design-led wholesalers like Divine Home India in Karol Bagh, New Delhi, which lets you mix designs and supplies 250+ dealers across India.'],
+    ],
+  },
 ];
 
 // ── Keyword map (29 Nov 2026): every guide links to the landing pages with exact-match anchors, so Google
@@ -1533,13 +1692,19 @@ const KW = {
   delhi: ['/delhi-ncr', 'home decor wholesale showroom in Karol Bagh, Delhi'],
   ncr: ['/delhi-ncr', 'tray supplier for Gurgaon, Noida, Ghaziabad and Faridabad'],
   online: ['/collections', 'wholesale serving trays online (2026–27 catalogue)'],
+  corporate: ['/corporate-gift-trays', 'corporate gift trays and gift sets in bulk'],
+  horeca: ['/hotel-restaurant-serveware', 'hotel and restaurant serveware supplier'],
+  decor: ['/home-decor-wholesaler', 'premium home decor wholesaler for retailers'],
+  crockery: ['/crockery-wholesale', 'premium crockery wholesale in Delhi'],
 };
 const pickKw = (p) => {
   const t = `${p.slug} ${p.category}`.toLowerCase();
-  if (/leather|amenit|room|homestay|boutique/.test(t)) return ['leather', 'hotel', 'manufacturer'];
-  if (/hotel|restaurant|cafe|crockery|banquet|private-label|hospitality/.test(t)) return ['manufacturer', 'premium', 'hotel'];
-  if (/delhi|market|sadar|karol|ncr/.test(t)) return ['manufacturer', 'ncr', 'wholesaler'];
-  if (/online|wholesaler|importer|sourcing|brands/.test(t)) return ['wholesaler', 'online', 'delhi'];
+  if (/gift|corporate|wedding|christmas|dry-fruit|custom/.test(t)) return ['corporate', 'premium', 'manufacturer'];
+  if (/leather|amenit|room|homestay|boutique/.test(t)) return ['leather', 'horeca', 'manufacturer'];
+  if (/crockery/.test(t)) return ['crockery', 'horeca', 'premium'];
+  if (/hotel|restaurant|cafe|banquet|private-label|hospitality/.test(t)) return ['horeca', 'crockery', 'manufacturer'];
+  if (/delhi|market|sadar|karol|ncr/.test(t)) return ['manufacturer', 'ncr', 'decor'];
+  if (/online|wholesaler|importer|sourcing|brands|retail|business|shop/.test(t)) return ['decor', 'wholesaler', 'online'];
   if (/decorative|styling|types|designs/.test(t)) return ['decorative', 'premium', 'leather'];
   return ['manufacturer', 'wholesaler', 'premium'];
 };
