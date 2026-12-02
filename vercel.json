@@ -1,13 +1,22 @@
 {
+  "redirects": [
+    { "source": "/lander", "destination": "/", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",
       "destination": "https://divine-home-backend.onrender.com/sitemap.xml"
     },
     {
-      "source": "/((?!assets/|images/|.*\\..*).*)",
+      "source": "/(|collections|cart|wholesale|about|contact|blog|serving-trays|leather-trays|delhi-ncr|corporate-gift-trays|hotel-restaurant-serveware|home-decor-wholesaler|crockery-wholesale|admin)",
       "destination": "/index.html"
-    }
+    },
+    { "source": "/product/:slug", "destination": "/index.html" },
+    { "source": "/blog/:slug", "destination": "/index.html" },
+    { "source": "/policy/:type", "destination": "/index.html" },
+    { "source": "/admin/:path*", "destination": "/index.html" }
   ],
   "headers": [
     {

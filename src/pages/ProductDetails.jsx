@@ -8,6 +8,7 @@ import { cachedProducts, loadProducts, loadSnapshot, isLiveList } from '../utils
 import { productPath, productSlug } from '../utils/slug';
 import { applyHead, setJsonLd } from '../components/Seo';
 import { productHead, productSchema } from '../seo/pages';
+import { productContext, ORDER_STEPS } from '../seo/productGuide';
 
 const FadeIn = ({ children, className = "", delay = 0, direction = "up" }) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -56,6 +57,7 @@ const ProductDetail = () => {
   const [product, setProduct] = useState(null);
   const [selectedImage, setSelectedImage] = useState(0);
   const [relatedProducts, setRelatedProducts] = useState([]);
+  const [allProducts, setAllProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [addedToCart, setAddedToCart] = useState(false);
   const [missing, setMissing] = useState(false);
@@ -83,6 +85,7 @@ const ProductDetail = () => {
         setMissing(!found && final);
         setSelectedImage(0);
         if (found) {
+          setAllProducts(list);
           const sameCategory = list.filter(p => p._id !== found._id && p.category === found.category);
           const others = list.filter(p => p._id !== found._id && p.category !== found.category);
           setRelatedProducts([...sameCategory, ...others].slice(0, 4));
@@ -146,6 +149,7 @@ const ProductDetail = () => {
   }
 
   const inBasket = cart.some((i) => i._id === product._id);
+  const ctx = productContext(product, allProducts);
 
   const handleMouseMove = (e) => {
     const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
@@ -325,6 +329,46 @@ Email: wholesale@divinehomeindia.com
             </div>
           </div>
         </FadeIn>
+
+        {/* About this design: series, sizes, buyers, ordering and links (unique context per product) */}
+        <section className="pt-10 sm:pt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 text-[15px] text-stone-700 leading-relaxed">
+          <div className="space-y-4">
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">About the {product.designName || product.title} design</h2>
+            {ctx.seriesNote && <p>{ctx.seriesNote}</p>}
+            {ctx.sizes.length > 0 && (
+              <p><strong className="text-stone-900">Sizes in this design:</strong> {ctx.sizes.join(', ')}. Pieces can vary slightly by batch, so ask us for the current list.</p>
+            )}
+            <p><strong className="text-stone-900">Who stocks it:</strong> {ctx.buyers}.</p>
+            {ctx.sameDesign.length > 0 && (
+              <p><strong className="text-stone-900">Same print, other pieces:</strong>{' '}
+                {ctx.sameDesign.map((x, i) => (
+                  <span key={x.sku}>{i ? ', ' : ''}<Link to={productPath(x)} className="underline underline-offset-4 decoration-stone-300 hover:decoration-stone-900">{x.title}</Link></span>
+                ))}
+              </p>
+            )}
+            <p>
+              See the full range on <Link to={ctx.landing.path} className="underline underline-offset-4 decoration-stone-300 hover:decoration-stone-900">{ctx.landing.label}</Link> and{' '}
+              <Link to={ctx.also.path} className="underline underline-offset-4 decoration-stone-300 hover:decoration-stone-900">{ctx.also.label.toLowerCase()}</Link>, or read our{' '}
+              <Link to={ctx.guide.path} className="underline underline-offset-4 decoration-stone-300 hover:decoration-stone-900">{ctx.guide.label.toLowerCase()}</Link>.
+            </p>
+          </div>
+          <div className="space-y-4">
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">How to order {product.designNo ? `design ${product.designNo}` : 'this design'} wholesale</h2>
+            <ol className="list-decimal pl-5 space-y-2">
+              {ORDER_STEPS.map((s) => <li key={s}>{s}</li>)}
+            </ol>
+            {ctx.sameSeries.length > 0 && (
+              <>
+                <h3 className="font-serif text-lg font-bold text-stone-900 pt-2">More from the {product.series}</h3>
+                <ul className="space-y-1">
+                  {ctx.sameSeries.map((x) => (
+                    <li key={x.sku}><Link to={productPath(x)} className="underline underline-offset-4 decoration-stone-300 hover:decoration-stone-900">{x.title}</Link></li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </section>
 
       </div>
 

@@ -23,15 +23,22 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" as="image" href="/logo-mark.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="/logo-word.webp" />
-    <link rel="preload" as="image" href="/images/site/w/gate-bg-1600.webp" imagesrcset="/images/site/w/gate-bg-960.webp 960w, /images/site/w/gate-bg-1600.webp 1600w" imagesizes="100vw" fetchpriority="high" />
+    <script>
+      // Opening gate assets are only needed when a visit starts on the home page (see #dhi-gate-tpl).
+      if (location.pathname === '/') {
+        [['/logo-mark.webp'], ['/logo-word.webp'], ['/images/site/w/gate-bg-1600.webp', '/images/site/w/gate-bg-960.webp 960w, /images/site/w/gate-bg-1600.webp 1600w']].forEach(function (a) {
+          var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = a[0];
+          if (a[1]) { l.setAttribute('imagesrcset', a[1]); l.setAttribute('imagesizes', '100vw'); l.setAttribute('fetchpriority', 'high'); }
+          document.head.appendChild(l);
+        });
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <title>Serving Tray Manufacturer & Wholesaler Delhi NCR | Divine Home India</title>
-    <meta name="description" content="Premium serving trays, luxury serveware and tableware from Karol Bagh, Delhi. Manufacturer, importer and wholesaler for 250+ dealers, hotels and corporate gifting." />
+    <title>Divine Home India | Premium Serving Trays & Crockery Wholesaler</title>
+    <meta name="description" content="Divine Home India, Karol Bagh, Delhi: premium serving tray sets, crockery and gift sets wholesale for dealers, hotels and corporate buyers across India." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Divine Home India" />
     <meta property="og:locale" content="en_IN" />
@@ -87,7 +94,11 @@
     </style>
   </head>
   <body>
-    <div id="dhi-gate" aria-hidden="true"><div class="g-aura"></div><div class="g-door g-l"><img class="g-photo" src="/images/site/w/gate-bg-1600.webp" srcset="/images/site/w/gate-bg-960.webp 960w, /images/site/w/gate-bg-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high" onload="this.classList.add('on')"><span class="g-seal"><img src="/logo-mark.webp" alt="" width="420" height="234"></span></div><div class="g-door g-r"><img class="g-photo" src="/images/site/w/gate-bg-1600.webp" srcset="/images/site/w/gate-bg-960.webp 960w, /images/site/w/gate-bg-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high" onload="this.classList.add('on')"><span class="g-seal"><img src="/logo-mark.webp" alt="" width="420" height="234"></span></div><div class="g-halo"></div><div class="g-in"><img class="g-word" src="/logo-word.webp" alt="" width="720" height="89"><div class="g-line"></div><div class="g-sub">Karol Bagh &middot; New Delhi &middot; Since 2015</div><div class="g-prog"></div></div></div>
+    <template id="dhi-gate-tpl"><div id="dhi-gate" aria-hidden="true"><div class="g-aura"></div><div class="g-door g-l"><img class="g-photo" src="/images/site/w/gate-bg-1600.webp" srcset="/images/site/w/gate-bg-960.webp 960w, /images/site/w/gate-bg-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high" onload="this.classList.add('on')"><span class="g-seal"><img src="/logo-mark.webp" alt="" width="420" height="234"></span></div><div class="g-door g-r"><img class="g-photo" src="/images/site/w/gate-bg-1600.webp" srcset="/images/site/w/gate-bg-960.webp 960w, /images/site/w/gate-bg-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high" onload="this.classList.add('on')"><span class="g-seal"><img src="/logo-mark.webp" alt="" width="420" height="234"></span></div><div class="g-halo"></div><div class="g-in"><img class="g-word" src="/logo-word.webp" alt="" width="720" height="89"><div class="g-line"></div><div class="g-sub">Karol Bagh &middot; New Delhi &middot; Since 2015</div><div class="g-prog"></div></div></div></template>
+    <script>
+      // Gate only when the visit starts on the home page; product, blog and landing pages open straight away.
+      if (location.pathname === '/') document.body.insertBefore(document.getElementById('dhi-gate-tpl').content.cloneNode(true), document.getElementById('dhi-gate-tpl'));
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

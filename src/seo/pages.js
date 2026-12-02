@@ -1,4 +1,5 @@
 // Single source of SEO data: used by <Seo /> in the app and by scripts/seo-pages.mjs at build time.
+import { productMetaDescription } from './productGuide.js';
 export const SITE = 'https://www.divinehomeindia.com';
 
 export const BUSINESS = {
@@ -32,8 +33,8 @@ export const FAQ = [
 // path -> page SEO. `body` is plain HTML shown to crawlers that do not run JavaScript; React replaces it on load.
 export const PAGES = {
   '/': {
-    title: 'Serving Tray Manufacturer & Wholesaler Delhi NCR | Divine Home India',
-    description: 'Premium serving trays, luxury serveware and tableware from Karol Bagh, Delhi. Manufacturer, importer and wholesaler for 250+ dealers, hotels and corporate gifting.',
+    title: 'Divine Home India | Premium Serving Trays & Crockery Wholesaler',
+    description: 'Divine Home India, Karol Bagh, Delhi: premium serving tray sets, crockery and gift sets wholesale for dealers, hotels and corporate buyers across India.',
     body: `<h1>Premium serving tray manufacturer and wholesaler in Delhi, supplying all of India</h1>
 <p>Divine Home India designs, imports and supplies premium printed serving trays, decorative tray sets, mango wood, ceramics and gift sets to shops, distributors and corporate buyers across India, from our showroom in Karol Bagh, New Delhi, since 2015.</p>
 <h2>What dealers buy from us</h2>
@@ -62,14 +63,26 @@ export const PAGES = {
 <li>Mix designs in one order and test what sells before buying deep</li>
 <li>Matching sets of trays, coasters and candy boxes raise the bill value per customer</li></ul>
 <h2>Corporate gifting and festive hampers</h2>
-<p>A box of sweets is gone in a week. A tray set stays on a client's table for years. We put together corporate gift sets from our own range, with your logo on the gift box, a sleeve or a printed card.</p>`,
+<p>A box of sweets is gone in a week. A tray set stays on a client's table for years. We put together corporate gift sets from our own range, with your logo on the gift box, a sleeve or a printed card.</p>
+<h2>How wholesale ordering works</h2>
+<ol><li>Send your shop name, city and the designs you like (or fill in the form).</li><li>We send the catalogue with trade prices, stock and the minimum order.</li><li>See samples at the Karol Bagh showroom, or order from photos and spec sheets.</li><li>We pack in corrugated cartons with bubble wrap and dispatch across India by transport or courier.</li></ol>
+<h2>What dealers stock</h2>
+<ul><li><a href="/serving-trays">Serving tray sets</a> in our own prints</li><li><a href="/leather-trays">Leatherette tray and organiser sets</a></li><li><a href="/crockery-wholesale">Crockery</a> that matches the trays</li><li><a href="/corporate-gift-trays">Gift sets</a> for Diwali, weddings and corporate orders</li></ul>`,
   },
   '/about': {
     title: 'About Divine Home India | Tray Wholesaler, Karol Bagh, Delhi',
     description: 'Divine Home India has designed and supplied decorative trays and home decor from Karol Bagh, New Delhi since 2015. Showroom open to dealers and buyers.',
     body: `<h1>About Divine Home India</h1>
 <p>Divine Home India started in 2015 in Karol Bagh, New Delhi, supplying home and kitchen products to local shops. Trays became the product our dealers asked for most, so we began developing our own designs instead of reselling what everyone else had.</p>
-<p>Today we supply gift shops, home decor stores, hotels, cafes and corporate gifting companies across India with printed trays, handcrafted mango wood, ceramics, leatherette organisers and kitchen accessories.</p>`,
+<p>Today we supply gift shops, home decor stores, hotels, cafes and corporate gifting companies across India with printed trays, handcrafted mango wood, ceramics, leatherette organisers and kitchen accessories.</p>
+<h2>What we make and where it comes from</h2>
+<p>We design our own tray prints in Delhi, have them made to our standard and sell them wholesale as complete collections. Alongside our own designs and handcrafted Indian lines, we import premium ceramics, tableware, trays and gifting products from specialist factories. Every range is approved from a sample, shown in our Karol Bagh showroom and billed with GST.</p>
+<h2>What makes our trays premium</h2>
+<p>A sharp print to the edges, hammered metal rims and handles that sit flush, a flat base, an even finish, consistent colour from batch to batch and courier-safe packing. We design for accessible luxury, not the cheapest price.</p>
+<h2>Who we work with</h2>
+<ul><li><a href="/home-decor-wholesaler">Gift shops, home decor stores and distributors</a></li><li><a href="/hotel-restaurant-serveware">Hotels, restaurants, cafés and caterers</a></li><li><a href="/corporate-gift-trays">Corporate gifting buyers</a>, with logo options on bulk orders</li></ul>
+<h2>Visit the showroom</h2>
+<p>1st Floor, 15A/47, near Hotel Kyron, WEA, Karol Bagh, New Delhi 110005. Monday to Saturday, 10:30 am to 8:00 pm, a short walk from Karol Bagh metro station. <a href="/contact">Contact and directions</a> · <a href="/wholesale">Get the wholesale price list</a>.</p>`,
   },
   '/blog': {
     title: 'Tray & Serveware Buying Guides | Divine Home India Blog',
@@ -83,7 +96,13 @@ export const PAGES = {
     body: `<h1>Contact Divine Home India</h1>
 <p>Showroom: 1st Floor, 15A/47, near Hotel Kyron, Block 15A, WEA, Karol Bagh, New Delhi 110005.</p>
 <p>Phone and WhatsApp: +91 84594 95594. Email: wholesale@divinehomeindia.com.</p>
-<p>Hours: Monday to Saturday, 10:30 am to 8:00 pm.</p>`,
+<p>Hours: Monday to Saturday, 10:30 am to 8:00 pm.</p>
+<h2>How to reach the showroom</h2>
+<p>The showroom is on the 1st floor near Hotel Kyron in Block 15A, WEA, Karol Bagh, a short walk from Karol Bagh metro station. Every design in our <a href="/collections">catalogue</a> is on display, so you can compare finishes side by side before you order.</p>
+<h2>What to send us on WhatsApp</h2>
+<p>Your shop or company name, your city, and the products or SKUs you are interested in. We reply with the catalogue, trade prices and current stock, usually the same day. Corporate buyers: tell us the quantity and your gifting date; branded pieces need 5 to 6 weeks.</p>
+<h2>Delivery</h2>
+<p>We deliver across India by transport or courier. Freight depends on the city and carton weight. Buyers in Delhi NCR (Gurgaon, Noida, Ghaziabad, Faridabad) can also collect from the showroom.</p>`,
   },
 };
 
@@ -189,7 +208,7 @@ export const productHead = (p, path) => {
   return {
     path,
     title: full.length <= 65 ? full : clip(short, 65),
-    description: clip(`${name}${design}: wholesale ${p.category.toLowerCase()} for gift shops and corporate gifting. Trade price on request. Karol Bagh, Delhi; ships across India.`, 160),
+    description: p.description ? productMetaDescription(p) : clip(`${name}${design}: wholesale ${p.category.toLowerCase()} for gift shops and corporate gifting. Trade price on request. Karol Bagh, Delhi.`, 158),
     image: p.images?.[0] ? absUrl(p.images[0]) : undefined,
   };
 };

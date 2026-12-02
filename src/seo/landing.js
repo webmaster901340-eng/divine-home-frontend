@@ -7,7 +7,7 @@ const a = (href, text) => `<a href="${href}">${text}</a>`;
 
 export const LANDINGS = {
   '/serving-trays': {
-    title: 'Serving Trays Wholesale India | Premium Tray Sets 2026–27 | Divine Home India',
+    title: 'Serving Trays Wholesale India | Premium Tray Sets | Divine Home',
     description: 'Premium and decorative serving tray sets wholesale from Delhi: Ellite, Premium, Glass Foil and mango wood collections with matching candy boxes and coasters. Trade prices on request.',
     h1: 'Premium Serving Trays & Decorative Tray Sets, Wholesale from Delhi',
     eyebrow: 'Serving tray manufacturer & wholesaler',
@@ -51,7 +51,7 @@ export const LANDINGS = {
   },
 
   '/leather-trays': {
-    title: 'Leather Serving Trays & Leatherette Tray Sets Wholesale | Divine Home India',
+    title: 'Leather Serving Tray Sets Wholesale | Divine Home India',
     description: 'Leatherette (PU leather) serving trays, tray and organiser sets, desk and tissue sets and leather-and-foil trays, wholesale for shops, hotels and corporate gifting. Trade prices on request.',
     h1: 'Leather Serving Trays & Leatherette Tray Sets, Wholesale',
     eyebrow: 'Leather Classic · Leather + Foil · Desk sets',
@@ -80,7 +80,7 @@ export const LANDINGS = {
   },
 
   '/delhi-ncr': {
-    title: 'Serving Tray Manufacturer & Wholesaler in Delhi NCR | Karol Bagh Showroom',
+    title: 'Serving Tray Manufacturer & Wholesaler in Delhi NCR | Divine Home',
     description: 'Visit our Karol Bagh, New Delhi showroom for premium serving trays, crockery, leatherette organisers and gift sets wholesale. Supplying Delhi, Gurgaon, Noida, Ghaziabad, Faridabad and all of India.',
     h1: 'Serving Tray Manufacturer & Wholesaler in Delhi NCR',
     eyebrow: 'Karol Bagh showroom · since 2015',
@@ -123,7 +123,7 @@ export const LANDINGS = {
   },
 
   '/corporate-gift-trays': {
-    title: 'Corporate Gift Trays & Gift Sets in Bulk | Custom Logo | Divine Home India',
+    title: 'Corporate Gift Trays & Gift Sets in Bulk | Divine Home India',
     description: 'Premium serving tray sets, crockery, dry fruit and snack sets and leatherette desk sets for corporate gifting in bulk, with custom logo branding. Delhi NCR and pan-India delivery.',
     h1: 'Corporate Gift Trays & Premium Gift Sets in Bulk',
     eyebrow: 'Corporate gifting · custom branding',
@@ -167,7 +167,7 @@ export const LANDINGS = {
   },
 
   '/hotel-restaurant-serveware': {
-    title: 'Hotel & Restaurant Serveware Supplier | Trays, Crockery, Room Sets | Divine Home',
+    title: 'Hotel & Restaurant Serveware Supplier | Divine Home India',
     description: 'Serveware for hotels, restaurants, cafés, banquets and homestays: serving trays, platters, crockery and leatherette room amenity sets, supplied in bulk from New Delhi across India.',
     h1: 'Hotel & Restaurant Serveware Supplier: Trays, Crockery and Room Amenity Sets',
     eyebrow: 'HoReCa supply · hotels, cafés, banquets',
@@ -209,7 +209,7 @@ export const LANDINGS = {
   },
 
   '/home-decor-wholesaler': {
-    title: 'Home Decor Wholesaler in India | Premium Trays, Crockery & Gift Sets for Retailers',
+    title: 'Home Decor Wholesaler in India for Retailers | Divine Home',
     description: 'Premium home decor wholesale for gift shops, home stores and distributors: serving tray sets, crockery, leatherette organisers and gift sets in our own designs. 250+ dealers since 2015.',
     h1: 'Premium Home Decor Wholesaler for Retailers and Distributors',
     eyebrow: 'Home decor wholesale · since 2015',
@@ -251,7 +251,7 @@ export const LANDINGS = {
   },
 
   '/crockery-wholesale': {
-    title: 'Premium Crockery Wholesale in Delhi | Ceramic Crockery Sets for Retailers',
+    title: 'Crockery Wholesale Delhi | Premium Ceramic Sets | Divine Home',
     description: 'Premium ceramic crockery collections wholesale from Delhi: designs that match our serving trays, plus mug, snack and candy sets. For gift shops, home stores, hotels and corporate gifting.',
     h1: 'Premium Crockery Wholesale: Ceramic Crockery Sets That Match Our Trays',
     eyebrow: 'Ceramic crockery · wholesale',

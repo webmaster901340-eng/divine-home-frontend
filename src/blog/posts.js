@@ -59,8 +59,8 @@ export const POSTS = [
   // ── 29 Nov 2026 batch: 2026–2027 guides from Search Console + ChatGPT keyword research ──
   {
     slug: 'leather-serving-tray-sets-guide',
-    title: 'Leather Serving Tray Sets: 2026–2027 Buying and Wholesale Guide (Leatherette vs PU vs Real Leather)',
-    metaTitle: 'Leather Serving Tray Sets: 2026–27 Buying & Wholesale Guide',
+    title: 'Leather vs Leatherette vs PU Serving Trays: How to Judge Quality, Colours and Care',
+    metaTitle: 'Leather vs Leatherette vs PU Trays: Quality & Care Guide',
     description: 'Leather, leatherette or PU leather serving trays? How to judge a leather tray set, which colours and sizes sell, care tips and how shops and hotels buy them wholesale in 2026–27.',
     date: '2026-11-29',
     cover: '/images/d2c/dhi-lc-black-1.jpg',
@@ -127,8 +127,8 @@ ${cta('Want the 2026-27 leather tray catalogue with trade prices?')}
 
   {
     slug: 'decorative-trays-for-home-styling-guide',
-    title: 'Decorative Trays for Home: 2026–2027 Styling Guide for Coffee Tables, Dining, Bar and Vanity',
-    metaTitle: 'Decorative Trays for Home: 2026–27 Styling Guide',
+    title: 'Decorative Trays for Home: Styling Guide for Coffee Tables, Dining, Bar and Vanity',
+    metaTitle: 'How to Style a Decorative Tray: Coffee Table, Dining, Vanity',
     description: 'How to style a decorative tray on a coffee table, dining table, bar cart, ottoman and vanity, which tray shape suits which spot, and the 2026–27 designs home buyers ask for.',
     date: '2026-11-29',
     cover: '/images/hero/elegant-vector-tray-set-lifestyle.jpg',
@@ -314,8 +314,8 @@ ${cta('Need Christmas and New Year gift stock this week?')}
 
   {
     slug: 'buy-serving-trays-online-india-wholesale',
-    title: 'Buying Serving Trays Online in India (2026–2027 Guide): How Shops and Hotels Order Wholesale Without Visiting Delhi',
-    metaTitle: 'Buy Serving Trays Online in India: 2026–27 Wholesale Guide',
+    title: 'How to Order Serving Trays Online for Your Shop or Hotel Without Visiting Delhi',
+    metaTitle: 'How to Order Serving Trays Online Without Visiting Delhi',
     description: 'How retailers, hotels and gifting companies buy serving trays and decorative tray sets online in India in 2026–27: how to check a supplier, build a quote, pay, ship and avoid damage.',
     date: '2026-11-29',
     cover: '/images/d2c/dhi-5002-1.jpg',
@@ -371,8 +371,8 @@ ${cta('Ready to build your first online order?')}
   // 1 ─ Pillar: manufacturer + Delhi NCR
   {
     slug: 'serving-tray-manufacturer-delhi-ncr',
-    title: 'How to Choose the Best Serving Tray Manufacturer in Delhi NCR (2026–2027 Buyer\'s Guide)',
-    metaTitle: 'Best Serving Tray Manufacturer in Delhi NCR: 2026–27 Guide',
+    title: 'How to Choose a Serving Tray Manufacturer: 9 Checks Before You Order',
+    metaTitle: 'How to Choose a Serving Tray Manufacturer: 9 Checks',
     updated: '2026-11-29',
     description: 'Looking for a serving tray manufacturer in Delhi NCR? The 9 checks that separate a good tray maker from a reseller, plus sizes, finishes, MOQ and lead times.',
     date: '2026-11-27',
@@ -442,8 +442,8 @@ ${cta()}
   // 1b ─ Brand pillar: quality / premium / luxury
   {
     slug: 'premium-luxury-serving-trays-quality',
-    title: 'What Makes a Serving Tray Premium? Quality Standards for 2026–2027',
-    metaTitle: 'Premium & Luxury Serving Trays: Quality Checks (2026–27 Guide)',
+    title: 'What Makes a Serving Tray Premium? The Quality Checks That Matter',
+    metaTitle: 'What Makes a Serving Tray Premium? Quality Checks Explained',
     updated: '2026-11-29',
     description: 'How to tell a premium serving tray from a cheap one: print, rim, base, finish and packing. The quality standards behind our luxury tray collections.',
     date: '2026-11-27',
@@ -668,8 +668,8 @@ ${cta('Buying in bulk? See the collections in person.')}
   // 2 ─ Pillar: wholesaler India
   {
     slug: 'tray-wholesaler-india',
-    title: 'Best Tray Wholesaler in India for Retailers: 2026–2027 Buyer\'s Guide',
-    metaTitle: 'Best Tray Wholesaler in India for Retailers (2026–27 Guide)',
+    title: 'Markets, B2B Portals or Direct from a Brand? Where Retailers Should Buy Trays',
+    metaTitle: 'Where Should Retailers Buy Trays? Markets vs Portals vs Brands',
     updated: '2026-11-29',
     description: 'Buying decorative and serving trays wholesale for your shop? Compare Delhi markets, online B2B portals and direct-from-brand buying, with a checklist for retailers.',
     date: '2026-11-27',
@@ -872,8 +872,8 @@ ${cta()}
   // 5 ─ Corporate gifting
   {
     slug: 'corporate-gifting-trays-delhi',
-    title: 'Corporate Gifting in Delhi NCR 2026–2027: Premium Tray and Hamper Ideas for Diwali and New Year',
-    metaTitle: 'Corporate Gifting Supplier Delhi NCR: 2026–27 Tray Gift Guide',
+    title: 'Corporate Gift Ideas That Last: Tray and Hamper Ideas for Diwali and New Year',
+    metaTitle: 'Corporate Gift Ideas That Last: Trays & Hampers for Diwali',
     updated: '2026-11-29',
     description: 'Corporate Diwali and New Year gifts that last: printed tray sets, dry-fruit sets and desk organisers in bulk, with your logo. Delhi NCR and pan-India.',
     date: '2026-11-27',
@@ -942,8 +942,8 @@ ${cta('Planning corporate gifts? Share your quantity, budget and date.')}
   // 6 ─ Dry fruit / wedding / return gifts
   {
     slug: 'dry-fruit-tray-set-wholesale',
-    title: 'Dry Fruit Tray Sets and Wedding Return Gifts: 2026–2027 Wholesale Guide',
-    metaTitle: 'Dry Fruit Tray Set Wholesale & Wedding Gifts (2026–27 Guide)',
+    title: 'Dry Fruit Tray Sets Wholesale: What Sells for Diwali and How to Plan Price Bands',
+    metaTitle: 'Dry Fruit Tray Sets Wholesale: What Sells for Diwali',
     updated: '2026-11-29',
     description: 'Dry fruit tray sets, snack sets and candy boxes for Diwali, weddings and return gifts. What sells, price-band planning and wholesale ordering from Delhi.',
     date: '2026-11-27',
@@ -994,8 +994,8 @@ ${cta()}
   // 7 ─ Mango wood
   {
     slug: 'mango-wood-trays-wholesale',
-    title: 'Mango Wood Trays Wholesale (2026–2027 Guide): Why Retailers, Cafés and Hotels Stock Them',
-    metaTitle: 'Mango Wood Trays Wholesale: 2026–27 Guide for Retail & Hotels',
+    title: 'Mango Wood Trays Wholesale: Why Retailers, Cafés and Hotels Stock Them',
+    metaTitle: 'Mango Wood Trays Wholesale: Guide for Retailers & Hotels',
     updated: '2026-11-29',
     description: 'Mango wood trays wholesale: why buyers love them, care tips to share, how to display them and how to order handcrafted mango wood tray sets in bulk from Delhi.',
     date: '2026-11-27',
@@ -1041,8 +1041,8 @@ ${cta()}
   // 8 ─ Private label / custom branded
   {
     slug: 'custom-branded-trays-private-label',
-    title: 'Custom Branded Trays 2026–2027: How Brands, Hotels and Retail Chains Create Private-Label Trays',
-    metaTitle: 'Custom Branded Trays & Private Label Decor (2026–27 Guide)',
+    title: 'Custom Branded Trays: How Brands, Hotels and Retail Chains Create Private-Label Trays',
+    metaTitle: 'Custom Branded Trays & Private Label Decor: How It Works',
     updated: '2026-11-29',
     description: 'Create custom branded trays under your own label: design, sampling, bulk production and packaging from a Delhi tray maker. For brands, hotels and retail chains.',
     date: '2026-11-27',
@@ -1093,8 +1093,8 @@ ${cta('Tell us your quantity and timeline and we will share options.')}
   // H1 ─ Pillar
   {
     slug: 'hotel-restaurant-serveware-supplier-delhi',
-    title: 'Hotel and Restaurant Serveware Supplier in Delhi NCR: 2026–2027 Guide to Premium Trays, Crockery and Private Label',
-    metaTitle: 'Hotel & Restaurant Serveware Supplier Delhi NCR (2026–27)',
+    title: 'How Hotels and Restaurants Choose Serveware: A Buyer\'s Checklist for Trays, Crockery and Private Label',
+    metaTitle: 'How Hotels & Restaurants Choose Serveware: Buyer\'s Checklist',
     updated: '2026-11-29',
     description: 'Premium serveware for hotels, restaurants, cafés and banquets: trays, crockery, room amenity sets and private-label collections. Delhi NCR, pan-India.',
     date: '2026-11-27',

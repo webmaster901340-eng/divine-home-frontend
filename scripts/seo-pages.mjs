@@ -8,6 +8,7 @@ import { POSTS, postPath } from '../src/blog/posts.js';
 import { LANDINGS, landingProducts, landingSchema } from '../src/seo/landing.js';
 import { img, srcSet } from '../src/utils/img.js';
 import { productPath } from '../src/utils/slug.js';
+import { productContext, ORDER_STEPS } from '../src/seo/productGuide.js';
 
 const dist = new URL('../dist/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 // Products come from the live API (what the CMS bulk upload writes); the JSON file is the offline fallback.
@@ -45,6 +46,11 @@ const ld = (s) => {
 };
 const abs = (src) => (src.startsWith('http') ? src : `${SITE}${src}`);
 
+// Plain-HTML header and footer links, so crawlers that read the pre-rendered page see the site structure
+// (React replaces #root, including these, with the real header and footer).
+const NAV = `<nav><a href="/">Divine Home India</a> · <a href="/collections">Catalogue</a> · <a href="/serving-trays">Serving trays</a> · <a href="/leather-trays">Leather trays</a> · <a href="/crockery-wholesale">Crockery</a> · <a href="/corporate-gift-trays">Corporate gifts</a> · <a href="/hotel-restaurant-serveware">Hotels &amp; restaurants</a> · <a href="/wholesale">Wholesale</a> · <a href="/blog">Blog</a> · <a href="/about">About</a> · <a href="/contact">Contact</a></nav>`;
+const FOOT = `<footer><p><a href="/about">About us</a> · <a href="/contact">Contact</a> · <a href="/wholesale">Wholesale price list</a> · <a href="/home-decor-wholesaler">Home decor wholesaler</a> · <a href="/delhi-ncr">Delhi NCR showroom</a></p><p>Divine Home India, 1st Floor, 15A/47, WEA, Karol Bagh, New Delhi 110005 · +91 84594 95594</p></footer>`;
+
 const writePage = (path, { title, description, image, preload }, schemas, body) => {
   const url = `${SITE}${path === '/' ? '/' : path}`;
   const head = [
@@ -66,7 +72,7 @@ const writePage = (path, { title, description, image, preload }, schemas, body) 
   if (image) html = html.replace(/<meta property="og:image"[^>]*>/, '');
   html = html
     .replace('</head>', `    ${head}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root"><div style="max-width:960px;margin:40px auto;padding:0 16px;font-family:sans-serif">${body}</div></div>`);
+    .replace('<div id="root"></div>', `<div id="root"><div style="max-width:960px;margin:40px auto;padding:0 16px;font-family:sans-serif">${NAV}${body}${FOOT}</div></div>`);
 
   const outDir = path === '/' ? dist : join(dist, path.slice(1));
   mkdirSync(outDir, { recursive: true });
@@ -87,6 +93,20 @@ for (const [path, page] of Object.entries(PAGES)) {
 }
 console.log(`seo: ${Object.keys(PAGES).length} pages`);
 
+const link = (x) => `<a href="${productPath(x)}">${esc(x.title)}</a>`;
+const productContextHtml = (p) => {
+  const c = productContext(p, products);
+  return `<h2>About the ${esc(p.designName || p.title)} design</h2>
+${c.seriesNote ? `<p>${esc(c.seriesNote)}</p>` : ''}
+${c.sizes.length ? `<p>Sizes in this design: ${esc(c.sizes.join(', '))}. Pieces can vary slightly by batch, so ask us for the current list.</p>` : ''}
+<p>Who stocks it: ${esc(c.buyers)}.</p>
+${c.sameDesign.length ? `<p>Same print, other pieces: ${c.sameDesign.map(link).join(', ')}</p>` : ''}
+<p>See the full range on <a href="${c.landing.path}">${esc(c.landing.label)}</a> and <a href="${c.also.path}">${esc(c.also.label.toLowerCase())}</a>, or read our <a href="${c.guide.path}">${esc(c.guide.label.toLowerCase())}</a>.</p>
+<h2>How to order ${p.designNo ? `design ${esc(p.designNo)}` : 'this design'} wholesale</h2>
+<ol>${ORDER_STEPS.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+${c.sameSeries.length ? `<h3>More from the ${esc(p.series)}</h3><ul>${c.sameSeries.map((x) => `<li>${link(x)}</li>`).join('')}</ul>` : ''}`;
+};
+
 for (const p of products) {
   const path = productPath(p);
   const specs = Object.entries(p.specs || {}).filter(([, v]) => v).map(([k, v]) => `<li>${esc(k)}: ${esc(v)}</li>`).join('');
@@ -96,7 +116,7 @@ for (const p of products) {
 ${(p.images || []).map((src, i) => `<img src="${esc(src)}" alt="${esc(p.title)}${i ? ` photo ${i + 1}` : ''}" width="480" loading="lazy" />`).join('\n')}
 <p>${esc(p.description)}</p>
 ${specs ? `<ul>${specs}</ul>` : ''}
-<p>Trade price and MOQ on request. WhatsApp +91 84594 95594 or visit our showroom at Karol Bagh, New Delhi.</p>`;
+${productContextHtml(p)}`;
   writePage(path, productHead(p, path), [['product-ld', productSchema(p, path)]], body);
 }
 console.log(`seo: ${products.length} product pages`);
@@ -133,6 +153,13 @@ ${page.sections}
     [['landing-ld', [businessSchema(), ...landingSchema(path, page, list, SITE)]]], body);
 }
 console.log(`seo: ${Object.keys(LANDINGS).length} landing pages`);
+
+// Vercel serves dist/404.html with a real 404 status for URLs that match no file and no rewrite
+// (vercel.json only rewrites known routes), so junk URLs are no longer soft-404s.
+writeFileSync(join(dist, '404.html'), template
+  .replace(/<title>[\s\S]*?<\/title>/, '<title>Page not found | Divine Home India</title>')
+  .replace('</head>', '    <meta name="robots" content="noindex" />\n  </head>'));
+console.log('seo: 404.html written');
 
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
