@@ -87,7 +87,7 @@ const Footer = () => {
 
   return (
     <>
-      <footer className="w-full bg-[#0c0a09] text-stone-300 pt-10 sm:pt-14 pb-24 sm:pb-10 border-t border-stone-800 relative z-10">
+      <footer className="w-full bg-[#0c0a09] text-stone-300 pt-10 sm:pt-14 pb-28 lg:pb-10 border-t border-stone-800 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Price list sign-up */}
           <div className="pb-8 mb-8 sm:pb-12 sm:mb-12 border-b border-stone-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-5">

@@ -6,22 +6,37 @@ import { API_BASE_URL } from '../utils/api';
 import Toast from '../components/Toast';
 import { validateEmail, validateIndianPhone, formatPhoneInput } from '../utils/validation';
 import { img, onImgError } from '../utils/img';
+import { loadBuyer, saveBuyer, loadLastQuote, saveLastQuote } from '../utils/appMode';
 
 const Cart = () => {
-  const { cart, removeFromCart, updateQuantity, clearCart } = useContext(CartContext);
+  const { cart, addToCart, removeFromCart, updateQuantity, clearCart } = useContext(CartContext);
   const [isRFQOpen, setIsRFQOpen] = useState(false);
   const [toast, setToast] = useState(null);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
-  const [quotationForm, setQuotationForm] = useState({
+  const [lastQuote, setLastQuote] = useState(() => loadLastQuote());
+  // Repeat buyers: name, company, phone, city come back pre-filled from this phone.
+  const [quotationForm, setQuotationForm] = useState(() => ({
     name: '',
     company: '',
     email: '',
     phone: '',
     city: '',
+    ...loadBuyer(),
     estimatedQuantity: '',
     specialInstructions: ''
-  });
+  }));
+
+  const rememberQuote = () => {
+    saveBuyer(quotationForm);
+    saveLastQuote(cart);
+    setLastQuote(loadLastQuote());
+  };
+
+  const repeatLastQuote = () => {
+    (lastQuote?.items || []).forEach(({ quantity, ...item }) => addToCart(item, quantity || 1));
+    setToast({ message: 'Your last list is back in the basket. Change quantities and send.', type: 'success' });
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -134,9 +149,10 @@ const Cart = () => {
 
       setToast({ message: 'Thank you! Your quote request is in. We will reply on WhatsApp with trade prices and stock.', type: 'success' });
 
-      // Clear cart and form after successful backend submission
+      // Remember buyer + list on this phone, then clear the basket (buyer details stay for next time)
+      rememberQuote();
       clearCart();
-      setQuotationForm({ name: '', company: '', email: '', phone: '', city: '', estimatedQuantity: '', specialInstructions: '' });
+      setQuotationForm(prev => ({ ...prev, estimatedQuantity: '', specialInstructions: '' }));
       setTimeout(() => setIsRFQOpen(false), 1500);
 
     } catch (err) {
@@ -161,6 +177,7 @@ const Cart = () => {
 
     const whatsappMessage = `Hello! I would like to request a quotation for the following products:\n\n*QUOTATION REQUEST*\n━━━━━━━━━━━━━━━━━━━\n\n*Customer Details:*\n👤 Name: ${quotationForm.name}\n🏢 Company: ${quotationForm.company || 'N/A'}\n📱 Phone: ${quotationForm.phone}\n🏙️ City: ${quotationForm.city}\n\n*CART ITEMS (${cart.length} products):*\n━━━━━━━━━━━━━━━━━━━\n\n${generateCartSummary()}\n\n*REQUEST DETAILS:*\nEstimated Quantity: ${quotationForm.estimatedQuantity}\nSpecial Instructions: ${quotationForm.specialInstructions || 'None'}\n\n*TOTAL:*\n━━━━━━━━━━━━━━━━━━━\n📦 Products: ${cart.length}\n🔢 Total quantity: ${cart.reduce((sum, item) => sum + item.quantity, 0)}\n\nPlease share trade prices, stock and freight to my city. Thank you!`;
 
+    rememberQuote();
     window.open(`https://wa.me/918459495594?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
   };
 
@@ -183,6 +200,33 @@ const Cart = () => {
           >
             Browse the catalogue
           </Link>
+
+          {lastQuote?.items?.length > 0 && (
+            <div className="mt-12 pt-8 border-t border-stone-200 text-left">
+              <p className="text-[11px] uppercase tracking-[0.24em] text-stone-500 font-semibold mb-1">Order again</p>
+              <p className="font-serif text-xl text-stone-900 mb-4">
+                Your last request · {new Date(lastQuote.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+              </p>
+              <ul className="space-y-2 mb-5">
+                {lastQuote.items.slice(0, 4).map((it) => (
+                  <li key={it._id} className="flex justify-between gap-4 text-sm text-stone-700">
+                    <span className="truncate">{it.designName || it.title}</span>
+                    <span className="text-stone-500 flex-shrink-0">× {it.quantity}</span>
+                  </li>
+                ))}
+                {lastQuote.items.length > 4 && (
+                  <li className="text-sm text-stone-500">+ {lastQuote.items.length - 4} more</li>
+                )}
+              </ul>
+              <button
+                type="button"
+                onClick={repeatLastQuote}
+                className="w-full border border-stone-900 text-stone-900 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] hover:bg-stone-900 hover:text-white transition-colors"
+              >
+                Repeat this list
+              </button>
+            </div>
+          )}
         </div>
         {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
       </div>
@@ -316,7 +360,7 @@ const Cart = () => {
 
       {/* RFQ Modal */}
       {isRFQOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
           <div className="bg-white rounded-3xl shadow-2xl w-full max-w-xl relative flex flex-col p-6 sm:p-8">
             
             {/* Close Button */}

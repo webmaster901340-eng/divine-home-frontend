@@ -25,7 +25,8 @@ const QuoteBar = () => {
   if (!count || pathname === '/cart' || pathname.startsWith('/admin')) return null;
 
   return (
-    <div className="fixed z-[90] left-0 right-0 bottom-0 sm:left-6 sm:right-auto sm:bottom-6 dhi-slide-up" role="status">
+    // Phones/tablets show the count on the tab bar's Quote tab instead.
+    <div className="hidden lg:block fixed z-[90] left-6 bottom-6 dhi-slide-up" role="status">
       <Link
         to="/cart"
         className="flex items-center justify-between gap-5 bg-stone-900 text-white px-5 py-3.5 sm:py-3 sm:pl-5 sm:pr-3 shadow-[0_12px_40px_rgba(0,0,0,.25)] hover:bg-[#2a221c] transition-colors"

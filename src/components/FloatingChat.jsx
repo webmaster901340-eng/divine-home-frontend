@@ -4,7 +4,8 @@ const FloatingChat = () => {
   const [isOpen, setIsOpen] = useState(true);
 
   return (
-    <div className="fixed bottom-24 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 sm:gap-3">
+    // Phones/tablets get WhatsApp in the bottom tab bar instead (MobileTabBar).
+    <div className="hidden lg:flex fixed bottom-6 right-6 z-50 items-center gap-3">
       {isOpen && (
         <div className="hidden sm:flex bg-white text-stone-900 px-4 py-3 rounded-2xl shadow-xl border border-stone-200 items-center gap-3">
           <span className="text-[11px] sm:text-xs font-medium line-clamp-1">Need Wholesale Pricing? Chat with us</span>

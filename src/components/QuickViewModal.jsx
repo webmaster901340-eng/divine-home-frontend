@@ -61,7 +61,7 @@ const QuickViewModal = ({ product, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4 animate-fadeIn">
+    <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/60 p-4 animate-fadeIn">
       <div className="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative border border-stone-200 flex flex-col md:flex-row max-h-[90vh] overflow-y-auto">
         
         {/* Close Button */}

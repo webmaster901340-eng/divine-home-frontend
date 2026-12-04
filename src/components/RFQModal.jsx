@@ -88,7 +88,7 @@ const RFQModal = ({ isOpen, onClose, productTitle = '', cartItems = [] }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[120] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-white rounded-3xl max-w-lg w-full p-8 relative shadow-2xl border border-stone-200 animate-in fade-in zoom-in duration-200">
         
         {/* Close Button */}

@@ -1,11 +1,25 @@
 {
-  "name": "Divine Home India",
+  "id": "/",
+  "name": "Divine Home India – Wholesale Catalogue",
   "short_name": "Divine Home",
-  "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
-  ],
+  "description": "Premium serving trays, crockery and gift sets for dealers, hotels and corporate buyers. Browse the catalogue, build a quote list and order on WhatsApp.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
   "theme_color": "#211c17",
-  "background_color": "#f8f4ee",
-  "display": "browser"
+  "background_color": "#FDFBF7",
+  "categories": ["shopping", "business", "lifestyle"],
+  "lang": "en-IN",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Catalogue", "short_name": "Catalogue", "description": "Browse all designs", "url": "/collections?source=app-shortcut", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Best sellers", "short_name": "Best sellers", "description": "What dealers reorder most", "url": "/collections?bestsellers=true&source=app-shortcut", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "My quote basket", "short_name": "Quote", "description": "Send your list for trade prices", "url": "/cart?source=app-shortcut", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Become a dealer", "short_name": "Dealer", "description": "Wholesale terms and sign-up", "url": "/wholesale?source=app-shortcut", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
 }

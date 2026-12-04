@@ -7,6 +7,8 @@ import FloatingChat from './components/FloatingChat';
 import QuoteBar from './components/QuoteBar';
 import Seo from './components/Seo';
 import Preloader from './components/Preloader';
+import MobileTabBar from './components/app/MobileTabBar';
+import InstallPrompt from './components/app/InstallPrompt';
 import Home from './pages/Home';
 import Collections from './pages/Collections';
 import ProductDetails from './pages/ProductDetails';
@@ -86,6 +88,8 @@ function App() {
           <Footer />
           <FloatingChat />
           <QuoteBar />
+          <InstallPrompt />
+          <MobileTabBar />
         </div>
       </Router>
     </CartProvider>

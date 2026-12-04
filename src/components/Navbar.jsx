@@ -99,6 +99,13 @@ const Navbar = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isSearchOpen]);
 
+  // The phone tab bar's Search button opens this same search sheet.
+  useEffect(() => {
+    const open = () => setIsSearchOpen(true);
+    window.addEventListener('dhi:open-search', open);
+    return () => window.removeEventListener('dhi:open-search', open);
+  }, []);
+
   const openMegaMenu = () => {
     if (closeTimerRef.current) {
       clearTimeout(closeTimerRef.current);

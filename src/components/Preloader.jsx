@@ -17,7 +17,9 @@ const Preloader = () => {
     }
 
     // Owner asked for the gate to stay at least 5 seconds on a new visit; reloads in the same session get 2.5s.
-    const wait = Math.max(0, (firstVisit ? 5000 : 2500) - performance.now());
+    // Inside the installed phone app the gate acts as a splash screen, so keep it short (1.2s).
+    const standalone = window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const wait = Math.max(0, (standalone ? 1200 : firstVisit ? 5000 : 2500) - performance.now());
     const timers = [];
     timers.push(setTimeout(() => {
       gate.classList.add('open');
