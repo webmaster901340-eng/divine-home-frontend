@@ -101,7 +101,22 @@
     <template id="dhi-gate-tpl"><div id="dhi-gate" aria-hidden="true"><div class="g-aura"></div><div class="g-door g-l"><img class="g-photo" src="/images/site/w/gate-bg-1600.webp" srcset="/images/site/w/gate-bg-960.webp 960w, /images/site/w/gate-bg-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high" onload="this.classList.add('on')"><span class="g-seal"><img src="/logo-mark.webp" alt="" width="420" height="234"></span></div><div class="g-door g-r"><img class="g-photo" src="/images/site/w/gate-bg-1600.webp" srcset="/images/site/w/gate-bg-960.webp 960w, /images/site/w/gate-bg-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high" onload="this.classList.add('on')"><span class="g-seal"><img src="/logo-mark.webp" alt="" width="420" height="234"></span></div><div class="g-halo"></div><div class="g-in"><img class="g-word" src="/logo-word.webp" alt="" width="720" height="89"><div class="g-line"></div><div class="g-sub">Karol Bagh &middot; New Delhi &middot; Since 2015</div><div class="g-prog"></div></div></div></template>
     <script>
       // Gate only when the visit starts on the home page; product, blog and landing pages open straight away.
-      if (location.pathname === '/') document.body.insertBefore(document.getElementById('dhi-gate-tpl').content.cloneNode(true), document.getElementById('dhi-gate-tpl'));
+      // New Year 2027: until 7 Jan (IST) first-time visitors on the home page get public/newyear-2027.js instead of the gate.
+      // ?ny=1 always shows it (for checking). The dark cover avoids a flash and removes itself if the script fails.
+      (function () {
+        if (Date.now() >= Date.parse('2027-01-08T00:00:00+05:30') || location.pathname.startsWith('/admin')) return;
+        var seen = true;
+        try { seen = localStorage.getItem('dhi_ny27'); if (location.pathname === '/') localStorage.setItem('dhi_ny27', '1'); } catch (e) { /* storage blocked: keep the normal gate */ }
+        window.__dhiNY = location.pathname === '/' && (!seen || /[?&]ny=1/.test(location.search));
+        var s = document.createElement('script'), cover;
+        if (window.__dhiNY) {
+          cover = document.createElement('div'); cover.id = 'ny-cover'; cover.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#12091a';
+          document.body.appendChild(cover); setTimeout(function () { cover.remove(); }, 6000);
+        }
+        s.src = '/newyear-2027.js'; s.async = true; s.onerror = function () { if (cover) cover.remove(); };
+        document.head.appendChild(s);
+      })();
+      if (location.pathname === '/' && !window.__dhiNY) document.body.insertBefore(document.getElementById('dhi-gate-tpl').content.cloneNode(true), document.getElementById('dhi-gate-tpl'));
     </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
