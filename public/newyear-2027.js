@@ -1,4 +1,4 @@
-// New Year 2027 opening (home page, once per visitor) and light site-wide effect.
+// New Year 2027 opening (home page, every visit) and light site-wide effect.
 // Loaded by index.html only until 7 Jan 2027 (IST). To remove: delete this file and the "New Year 2027" block in index.html.
 (function(){
 var CSS=`#amb{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
