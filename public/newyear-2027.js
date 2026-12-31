@@ -19,12 +19,16 @@ var CSS=`#amb{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-e
 #ny.lit .flash{animation:nyFlash .9s ease-out both}
 @keyframes nyFlash{0%{opacity:.95}100%{opacity:0}}
 
-#ny .dish{position:absolute;left:50%;top:66%;width:min(430px,84vw);aspect-ratio:600/420;transform:translate(-50%,-62%);transition:opacity .9s .25s,transform 1.1s .1s;pointer-events:none}
+#ny .dish{position:absolute;left:50%;top:66%;width:min(500px,92vw);aspect-ratio:600/420;transform:translate(-50%,-62%);transition:opacity .9s .25s,transform 1.1s .1s;pointer-events:none}
 #ny.lit .dish{opacity:0;transform:translate(-50%,-30%)}
 #ny .dish svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #ny .rim{opacity:.55;animation:nyRim 1.5s ease-in-out infinite alternate}
 @keyframes nyRim{to{opacity:1}}
-#ny .lid{transform-origin:50% 80%}
+#ny .sheen{animation:nySheen 3.4s ease-in-out .5s infinite}
+@keyframes nySheen{0%{transform:translateX(0)}55%,100%{transform:translateX(760px)}}
+#ny .tw{transform-box:fill-box;transform-origin:50% 50%;animation:nyTw 2s ease-in-out infinite}
+@keyframes nyTw{0%,100%{transform:scale(0)}50%{transform:scale(1)}}
+#ny .lid{transform-origin:52% 50%}
 #ny.shake .lid{animation:nyShake .13s linear infinite}
 @keyframes nyShake{0%,100%{transform:translate(-3px,-2px) rotate(-1.4deg)}50%{transform:translate(3px,-9px) rotate(1.6deg)}}
 #ny.lit .lid{animation:nyLid 1s cubic-bezier(.2,.7,.4,1) both}
@@ -65,31 +69,56 @@ var HTML=`<div id="ny" role="dialog" aria-modal="true" tabindex="-1" aria-label=
   <div class="beam"></div>
   <div class="dish" aria-hidden="true">
     <svg viewBox="0 0 600 420">
-      <defs>
-        <linearGradient id="nyCu" x1="0" x2="1"><stop offset="0" stop-color="#5a2413"/><stop offset=".22" stop-color="#d98a5b"/><stop offset=".36" stop-color="#ffe0bd"/><stop offset=".52" stop-color="#b9623a"/><stop offset=".8" stop-color="#7a3219"/><stop offset="1" stop-color="#d08155"/></linearGradient>
-        <radialGradient id="nyGl"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffc95e" stop-opacity=".8"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient>
-        <radialGradient id="nyDm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3b1206" stop-opacity=".38"/><stop offset=".7" stop-color="#3b1206" stop-opacity=".06"/><stop offset="1" stop-color="#fff0d8" stop-opacity=".3"/></radialGradient>
-        <pattern id="nyHm" width="26" height="22" patternUnits="userSpaceOnUse"><ellipse cx="7" cy="6" rx="7" ry="6" fill="url(#nyDm)"/><ellipse cx="20" cy="17" rx="7" ry="6" fill="url(#nyDm)"/></pattern>
-      </defs>
-      <ellipse cx="300" cy="352" rx="286" ry="50" fill="url(#nyCu)"/>
-      <ellipse cx="300" cy="343" rx="286" ry="48" fill="#8a3f22"/>
-      <ellipse cx="300" cy="343" rx="280" ry="45" fill="url(#nyCu)"/>
-      <ellipse cx="300" cy="345" rx="262" ry="38" fill="#f3e6cf"/>
-      <ellipse cx="300" cy="345" rx="246" ry="33" fill="none" stroke="#b5532f" stroke-width="5" stroke-dasharray="3 9"/>
-      <ellipse class="rim" cx="300" cy="334" rx="270" ry="46" fill="url(#nyGl)"/>
+      <defs><linearGradient id="nyI1" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#e6d3b4"/><stop offset="0.35" stop-color="#fff9ec"/><stop offset="0.75" stop-color="#f8ead0"/><stop offset="1" stop-color="#e9d5b2"/></linearGradient><linearGradient id="nyI2" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#cfb58c"/><stop offset="0.5" stop-color="#b89a6e"/><stop offset="1" stop-color="#8f7148"/></linearGradient><linearGradient id="nyI3" x1="0" y1="0" x2="1" y2="0.8"><stop offset="0" stop-color="#fffdf6"/><stop offset="0.55" stop-color="#fbf0db"/><stop offset="1" stop-color="#ead6b3"/></linearGradient><linearGradient id="nyAu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c6317"/><stop offset="0.2" stop-color="#f3cf7a"/><stop offset="0.38" stop-color="#fff6d2"/><stop offset="0.55" stop-color="#d9a13c"/><stop offset="0.8" stop-color="#f6d88b"/><stop offset="1" stop-color="#a36a1c"/></linearGradient><linearGradient id="nyW1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d0714"/><stop offset="0.22" stop-color="#a3142a"/><stop offset="0.42" stop-color="#d8344a"/><stop offset="0.55" stop-color="#b11a30"/><stop offset="1" stop-color="#5a0612"/></linearGradient><linearGradient id="nyW2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a0410"/><stop offset="0.45" stop-color="#8f1125"/><stop offset="1" stop-color="#36020a"/></linearGradient><linearGradient id="nyW3" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#e0475a"/><stop offset="0.3" stop-color="#b0182e"/><stop offset="0.62" stop-color="#74091a"/><stop offset="1" stop-color="#a8152b"/></linearGradient><linearGradient id="nyW4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c030c"/><stop offset="1" stop-color="#7a0a1c"/></linearGradient><radialGradient id="nyGl"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffc95e" stop-opacity=".8"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient><radialGradient id="nySh"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><linearGradient id="nySn"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><pattern id="nyF1" width="58" height="56" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .16 0 1 0 0)"><g opacity="0.75"><g fill="#c08a35"><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(0 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(45 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(90 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(135 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(180 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(225 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(270 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(315 16 16)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(0 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(60 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(120 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(180 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(240 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(300 44 42)"/></g><g fill="none" stroke="#c08a35" stroke-width="1.2" stroke-linecap="round"><path d="M26 23C34 26 38 31 40 36M4 40C10 36 16 37 20 42M20 42C17 46 11 46 4 40"/><path d="M40 8C46 5 51 7 54 12M54 12C49 15 43 14 40 8"/></g><circle cx="16" cy="16" r="2.4" fill="#b5313c"/><circle cx="44" cy="42" r="1.7" fill="#b5313c"/></g></pattern><pattern id="nyF2" width="58" height="56" patternUnits="userSpaceOnUse" patternTransform="matrix(.8 -.22 0 1 0 0)"><g opacity="0.4"><g fill="#f3d38b"><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(0 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(45 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(90 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(135 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(180 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(225 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(270 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(315 16 16)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(0 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(60 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(120 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(180 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(240 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(300 44 42)"/></g><g fill="none" stroke="#f3d38b" stroke-width="1.2" stroke-linecap="round"><path d="M26 23C34 26 38 31 40 36M4 40C10 36 16 37 20 42M20 42C17 46 11 46 4 40"/><path d="M40 8C46 5 51 7 54 12M54 12C49 15 43 14 40 8"/></g><circle cx="16" cy="16" r="2.4" fill="#f3d38b"/><circle cx="44" cy="42" r="1.7" fill="#f3d38b"/></g></pattern><pattern id="nyF3" width="58" height="56" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .17 -.95 .3 0 0)"><g opacity="0.6"><g fill="#c08a35"><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(0 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(45 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(90 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(135 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(180 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(225 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(270 16 16)"/><ellipse cx="16" cy="9" rx="2.5" ry="4.3" transform="rotate(315 16 16)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(0 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(60 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(120 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(180 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(240 44 42)"/><ellipse cx="44" cy="37.4" rx="1.7" ry="2.9" transform="rotate(300 44 42)"/></g><g fill="none" stroke="#c08a35" stroke-width="1.2" stroke-linecap="round"><path d="M26 23C34 26 38 31 40 36M4 40C10 36 16 37 20 42M20 42C17 46 11 46 4 40"/><path d="M40 8C46 5 51 7 54 12M54 12C49 15 43 14 40 8"/></g><circle cx="16" cy="16" r="2.4" fill="#b5313c"/><circle cx="44" cy="42" r="1.7" fill="#b5313c"/></g></pattern><clipPath id="nyC1"><path d="M122 214 330 246 480 208 466 360 330 410 136 368Z"/></clipPath><clipPath id="nyC2"><path d="M104 178 270 146 498 170 495 213 330 256 107 222Z"/></clipPath></defs>
+      <ellipse cx="312" cy="386" rx="225" ry="34" fill="url(#nySh)"/>
+      <path d="M122 214 275 188 480 208 330 246Z" fill="#ffe9a8"/>
+      <path d="M122 214 330 246V410L136 368Z" fill="url(#nyI1)"/><path d="M122 214 330 246V410L136 368Z" fill="url(#nyF1)"/>
+      <path d="M330 246 480 208 466 360 330 410Z" fill="url(#nyI2)"/><path d="M330 246 480 208 466 360 330 410Z" fill="url(#nyF2)"/>
+      <path d="M200 226 254 234 257 394 210 384Z" fill="url(#nyW1)"/><path d="M203 226 213 385M251 234 254 393" stroke="url(#nyAu)" stroke-width="3" fill="none"/><path d="M203 226h.1L213 385M251 234h.1L254 393" stroke="#e9bd62" stroke-width="2.6" fill="none"/>
+      <path d="M386 232 426 222 419 377 383 390Z" fill="url(#nyW2)"/><path d="M389 231 386 389M423 223 416 378" stroke="#c18a35" stroke-width="2.4" fill="none"/>
+      <path d="M122 214 330 246 480 208 478 232 330 276 124 240Z" fill="#2a0a05" opacity=".3"/>
+      <path d="M136 368 330 410 466 360" fill="none" stroke="#e9bd62" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M330 250V408" stroke="#fffaf0" stroke-opacity=".85" stroke-width="2.4"/>
+      <g transform="matrix(1 .17 0 1 230 316)"><circle r="42" cy="3" fill="#2a0a05" opacity=".35"/><circle r="41" fill="url(#nyAu)"/><circle r="36" fill="#fffdf7"/><circle r="32.5" fill="none" stroke="#d9a13c" stroke-width="1"/><image href="/logo-mark.webp" x="-27" y="-16" width="54" height="30"/></g>
+      <g clip-path="url(#nyC1)"><path class="sheen" d="M-60 180H10L-50 430H-120Z" fill="url(#nySn)"/></g>
+      <ellipse class="rim" cx="303" cy="224" rx="214" ry="40" fill="url(#nyGl)"/>
     </svg>
     <svg class="lid" viewBox="0 0 600 420">
-      <path d="M88 334C88 190 182 108 300 108S512 190 512 334C512 366 88 366 88 334Z" fill="url(#nyCu)"/>
-      <path d="M88 334C88 190 182 108 300 108S512 190 512 334C512 366 88 366 88 334Z" fill="url(#nyHm)"/>
-      <path d="M150 300C156 214 200 160 252 140" fill="none" stroke="#fff3dd" stroke-opacity=".55" stroke-width="12" stroke-linecap="round"/>
-      <path d="M80 330C80 372 520 372 520 330L520 341C520 384 80 384 80 341Z" fill="url(#nyCu)" stroke="#ffdcb0" stroke-opacity=".5"/>
-      <rect x="289" y="88" width="22" height="24" rx="5" fill="url(#nyCu)"/>
-      <circle cx="300" cy="72" r="24" fill="url(#nyCu)"/><circle cx="292" cy="64" r="6" fill="#fff3dd" opacity=".85"/>
+      <path d="M104 178 270 146 498 170 330 208Z" fill="url(#nyI3)"/><path d="M104 178 270 146 498 170 330 208Z" fill="url(#nyF3)"/>
+      <path d="M104 178 330 208V256L107 222Z" fill="url(#nyI1)"/><path d="M330 208 498 170 495 213 330 256Z" fill="url(#nyI2)"/>
+      <path d="M190 189 246 197 408 159 358 155Z" fill="url(#nyW1)"/><path d="M390 195 432 185 212 157 168 166Z" fill="url(#nyW1)"/>
+      <path d="M190 189 246 197V243L191 235Z" fill="url(#nyW1)"/><path d="M193 190V235M243 197V243" stroke="#e9bd62" stroke-width="2.6"/>
+      <path d="M390 195 432 185 430 230 389 241Z" fill="url(#nyW2)"/><path d="M392 195V240M429 186 427 231" stroke="#c18a35" stroke-width="2.2"/>
+      <path d="M104 178 330 208 498 170" fill="none" stroke="#fff6d2" stroke-width="2.6"/><path d="M104 178 270 146 498 170" fill="none" stroke="#e9bd62" stroke-width="1.6"/>
+      <path d="M107 220 330 254 495 211" fill="none" stroke="#e9bd62" stroke-width="4.5" stroke-linejoin="round"/>
+      <g clip-path="url(#nyC2)"><path class="sheen" d="M-60 130H10L-50 380H-120Z" fill="url(#nySn)"/></g>
+      <ellipse cx="301" cy="180" rx="150" ry="26" fill="url(#nySh)" opacity=".6"/>
+      <g><path d="M296 166C262 176 226 196 196 238L224 233 238 256C258 220 282 194 308 178Z" fill="url(#nyW3)" stroke="url(#nyAu)" stroke-width="2.4"/>
+        <path d="M288 172C262 188 240 208 222 236" fill="none" stroke="#ff9aa6" stroke-opacity=".45" stroke-width="3"/>
+        <path d="M300 160C292 96 244 40 214 54 190 68 232 132 298 166Z" fill="url(#nyW3)" stroke="url(#nyAu)" stroke-width="2.4"/>
+        <path d="M296 154C284 108 250 70 230 74 216 82 246 128 296 158Z" fill="url(#nyW4)"/>
+        <path d="M300 166C262 84 166 60 146 104 134 144 218 180 300 172Z" fill="url(#nyW3)" stroke="url(#nyAu)" stroke-width="2.6"/>
+        <path d="M288 160C254 112 192 94 178 114 172 138 236 160 288 162Z" fill="url(#nyW4)"/>
+        <path d="M292 168C246 172 184 160 160 128" fill="none" stroke="#ffb3bc" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+        <path d="M284 157C250 122 206 96 174 98" fill="none" stroke="#ff8d9b" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+        <path d="M290 170C256 168 222 160 200 148M288 153C278 122 258 96 242 86" fill="none" stroke="#3c030c" stroke-opacity=".5" stroke-width="2"/></g>
+      <g transform="matrix(-1 0 0 1 602 0)"><path d="M296 166C262 176 226 196 196 238L224 233 238 256C258 220 282 194 308 178Z" fill="url(#nyW3)" stroke="url(#nyAu)" stroke-width="2.4"/>
+        <path d="M288 172C262 188 240 208 222 236" fill="none" stroke="#ff9aa6" stroke-opacity=".45" stroke-width="3"/>
+        <path d="M300 160C292 96 244 40 214 54 190 68 232 132 298 166Z" fill="url(#nyW3)" stroke="url(#nyAu)" stroke-width="2.4"/>
+        <path d="M296 154C284 108 250 70 230 74 216 82 246 128 296 158Z" fill="url(#nyW4)"/>
+        <path d="M300 166C262 84 166 60 146 104 134 144 218 180 300 172Z" fill="url(#nyW3)" stroke="url(#nyAu)" stroke-width="2.6"/>
+        <path d="M288 160C254 112 192 94 178 114 172 138 236 160 288 162Z" fill="url(#nyW4)"/>
+        <path d="M292 168C246 172 184 160 160 128" fill="none" stroke="#ffb3bc" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+        <path d="M284 157C250 122 206 96 174 98" fill="none" stroke="#ff8d9b" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+        <path d="M290 170C256 168 222 160 200 148M288 153C278 122 258 96 242 86" fill="none" stroke="#3c030c" stroke-opacity=".5" stroke-width="2"/></g>
+      <path d="M279 146C292 138 311 138 323 146 329 158 329 174 322 186 310 192 292 192 280 186 273 174 273 158 279 146Z" fill="url(#nyW1)" stroke="url(#nyAu)" stroke-width="2.4"/>
+      <path d="M288 146C284 158 284 172 288 186M313 146C317 158 317 172 313 186" fill="none" stroke="#3c030c" stroke-opacity=".45" stroke-width="2"/>
+      <path class="tw" style="animation-delay:0s" d="M150 77Q150 92 165 92Q150 92 150 107Q150 92 135 92Q150 92 150 77Z" fill="#fffbe6"/><path class="tw" style="animation-delay:0.7s" d="M398 49Q398 60 409 60Q398 60 398 71Q398 60 387 60Q398 60 398 49Z" fill="#fffbe6"/><path class="tw" style="animation-delay:1.2s" d="M490 155Q490 168 503 168Q490 168 490 181Q490 168 477 168Q490 168 490 155Z" fill="#fffbe6"/><path class="tw" style="animation-delay:1.7s" d="M110 203Q110 212 119 212Q110 212 110 221Q110 212 101 212Q110 212 110 203Z" fill="#fffbe6"/>
     </svg>
   </div>
   <div class="flash"></div>
   <canvas></canvas>
-  <div class="say before">Tap to lift the lid on 2027</div>
+  <div class="say before">Tap to unwrap 2027</div>
   <div class="say after">
     <h2>Happy New Year</h2>
     <p>May 2027 fill your home with guests, laughter and good food. With love from all of us at Divine Home India.</p>
